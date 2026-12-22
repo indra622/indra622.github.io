@@ -48,7 +48,7 @@ items:
 projects:
   - id: "openclaw-contributor"
     title: "OpenClaw Contributor"
-    summary: "후속 답변의 자동 음성, 요약과 예약 실행 복구, iOS 초안의 공백과 제목 없는 표 보존, 채팅 옆 브라우저 탭 표시, 게이트웨이 테스트 등을 보완했다(직접 작성해 병합된 PR 17건)."
+    summary: "후속 답변의 자동 음성, 요약과 예약 실행 복구, iOS 초안의 공백과 제목 없는 표 보존, 채팅 옆 브라우저 탭 표시, 게이트웨이 테스트 등을 보완했다."
     url: "https://github.com/openclaw/openclaw/pull/181592"
 
   - id: "local-second-brain"
