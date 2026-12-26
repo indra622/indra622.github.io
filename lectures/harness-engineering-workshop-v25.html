@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>하네스 엔지니어링 | 워크숍</title>
-<meta name="description" content="하네스 엔지니어링 워크숍 발표 자료 v25. 48장(참고 3장 포함), 용어 26개와 사례 5개.">
+<meta name="description" content="하네스 엔지니어링 워크숍 발표 자료 v25. 47장(참고 3장 포함), 용어 26개와 사례 5개.">
 <style>
 /* Harness Engineering deck, v02 redesign proof.
    Every slide is a 1920 x 1080 canvas scaled as one unit, so composition is
@@ -155,7 +155,7 @@ html:not(.js) .controls { display: none; }
 .t-paper { background: var(--paper); color: var(--ink); }
 
 .abs { position: absolute; }
-.svg { position: absolute; overflow: visible; font-family: var(--font); }
+.svg { position: absolute; overflow: visible; text-rendering: geometricPrecision; font-family: var(--font); }
 
 /* ---------------------------------------------------------------- shared type */
 
@@ -1467,7 +1467,7 @@ T-1002,10/3/2026,chat,,배송지 변경 요청,긴급!!,,closed,2026-10-04</pre>
   <h2 class="abs tp-word">플러그인</h2>
   <p class="abs tp-def">여러 기능, 지침, 설정을 한 번에 설치하고 버전으로 관리하려고 배포하는 패키지 단위. 범위와 설치 방식은 제품마다 다름</p>
   <div class="abs scene tp-scene"><p class="lab">장면</p><p class="say">쓰기 지침, 서식 기능, 계정 연결 설정을 한 묶음으로 설치.</p><p class="ask">계정 연결까지 끝난 걸까?</p></div>
-  <svg class="svg" style="left:120px;top:440px" width="1680" height="460" viewBox="0 0 1680 460" role="img" aria-label="플러그인 포장 안의 세 칸과, 설치 뒤에 따로 남는 인증과 권한 단계"><defs><marker id="s15-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#14171C"/></marker><marker id="s15-ink-s" viewBox="0 0 10 10" refX="0.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#14171C"/></marker></defs>
+  <svg class="svg" style="left:120px;top:440px" width="1680" height="460" viewBox="0 0 1680 460" role="img" aria-label="플러그인 포장 안의 세 칸과, 설치 뒤에 따로 남는 인증과 권한 단계"><defs><marker id="s15-term-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#14171C"/></marker><marker id="s15-term-ink-s" viewBox="0 0 10 10" refX="0.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#14171C"/></marker></defs>
     <rect x="0" y="0" width="820" height="400" fill="#FFFFFF" stroke="#14171C" stroke-width="4"/>
     <rect x="0" y="0" width="820" height="70" fill="#14171C"/>
     <text x="30" y="35" font-size="30" font-weight="800" fill="#FFFFFF" dominant-baseline="central">플러그인</text>
@@ -1482,7 +1482,7 @@ T-1002,10/3/2026,chat,,배송지 변경 요청,긴급!!,,closed,2026-10-04</pre>
     <text x="670.0" y="185.2" font-size="30" font-weight="800" fill="#14171C" text-anchor="middle" dominant-baseline="central">커넥터 설정</text>
     <text x="670.0" y="224.8" font-size="24" fill="#5E6570" text-anchor="middle" dominant-baseline="central">계정 연결 정보</text>
     <text x="30" y="350" font-size="26" fill="#5E6570" dominant-baseline="central">일부만 들었을 수도, 전부 들었을 수도. 구조는 제품마다 다름</text>
-    <polyline points="820,120 934,120" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s15-ink)"/>
+    <polyline points="820,120 934,120" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s15-term-ink)"/>
     <rect x="940" y="76" width="48" height="48" fill="#E1E9F6"/>
     <path d="M951.52 100.96000000000001 L960.64 110.08 L976.96 90.4" fill="none" stroke="#2457A6" stroke-width="5.3"/>
     <text x="1010" y="100" font-size="34" font-weight="800" fill="#14171C" dominant-baseline="central">설치</text>
@@ -1531,7 +1531,7 @@ T-1002,10/3/2026,chat,,배송지 변경 요청,긴급!!,,closed,2026-10-04</pre>
   <h2 class="abs tp-word">커넥터</h2>
   <p class="abs tp-def">모델과 런타임이 외부 서비스, 데이터 저장소, 다른 앱의 기능에 닿도록 만든 연결 지점. 연결 설정과 인증 절차까지 포함</p>
   <div class="abs scene tp-scene"><p class="lab">장면</p><p class="say">이번 주 회의 일정을 캘린더에서 가져오기.</p><p class="ask">AI가 캘린더를 바로 읽을 수 있을까?</p></div>
-  <svg class="svg" style="left:120px;top:440px" width="1680" height="460" viewBox="0 0 1680 460" role="img" aria-label="모델과 런타임에서 커넥터를 거쳐 외부 서비스로 가는 연결과 두 가지 결과"><defs><marker id="s16-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#14171C"/></marker><marker id="s16-ink-s" viewBox="0 0 10 10" refX="0.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#14171C"/></marker></defs>
+  <svg class="svg" style="left:120px;top:440px" width="1680" height="460" viewBox="0 0 1680 460" role="img" aria-label="모델과 런타임에서 커넥터를 거쳐 외부 서비스로 가는 연결과 두 가지 결과"><defs><marker id="s16-term-ink" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#14171C"/></marker><marker id="s16-term-ink-s" viewBox="0 0 10 10" refX="0.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#14171C"/></marker></defs>
     <rect x="0" y="40" width="300" height="170" fill="#FFFFFF" stroke="#14171C" stroke-width="2.5"/>
     <text x="150.0" y="103.9" font-size="32" font-weight="800" fill="#14171C" text-anchor="middle" dominant-baseline="central">모델과</text>
     <text x="150.0" y="146.1" font-size="32" font-weight="800" fill="#14171C" text-anchor="middle" dominant-baseline="central">런타임</text>
@@ -1546,8 +1546,8 @@ T-1002,10/3/2026,chat,,배송지 변경 요청,긴급!!,,closed,2026-10-04</pre>
     <rect x="1300" y="40" width="380" height="170" fill="#FFFFFF" stroke="#5E6570" stroke-width="2.5" stroke-dasharray="9 7"/>
     <text x="1490.0" y="103.9" font-size="32" font-weight="800" fill="#14171C" text-anchor="middle" dominant-baseline="central">외부 서비스</text>
     <text x="1490.0" y="146.1" font-size="26" fill="#5E6570" text-anchor="middle" dominant-baseline="central">캘린더</text>
-    <polyline points="300,125 374,125" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s16-ink)"/>
-    <polyline points="1220,125 1294,125" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s16-ink)"/>
+    <polyline points="300,125 374,125" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s16-term-ink)"/>
+    <polyline points="1220,125 1294,125" fill="none" stroke="#14171C" stroke-width="3" marker-end="url(#s16-term-ink)"/>
     <rect x="380" y="300" width="48" height="48" fill="#E1E9F6"/>
     <path d="M391.52 324.96 L400.64 334.08 L416.96 314.4" fill="none" stroke="#2457A6" stroke-width="5.3"/>
     <text x="448" y="312" font-size="28" fill="#3A4049" dominant-baseline="central">연결과 권한이 살아 있으면</text>
