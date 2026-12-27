@@ -15,3 +15,4 @@ mathjax:
 # 외부 서비스 URL
 external:
   cv_url: "/misc/Hosung_CV.pdf"
+  cv_url_en: "/misc/Hosung_CV_EN.pdf"
