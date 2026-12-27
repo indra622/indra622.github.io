@@ -4,12 +4,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   {% comment %}
-    테마는 첫 페인트 전에 정한다. 저장값은 사용자가 토글을 눌렀을 때만 생기고,
-    없거나 잘못된 값이면 OS 설정을 따른다. 토글과 OS 변경 처리는 assets/scripts.js 가 이 객체를 쓴다.
+    테마는 첫 페인트 전에 정한다. 저장값은 사용자가 OS 설정과 다른 색을 골랐을 때만 남는다.
+    고른 색이 OS 설정과 같아지면 저장값을 지우고 다시 OS 설정을 따른다. 토글과 OS 변경 처리는 assets/scripts.js 가 이 객체를 쓴다.
   {% endcomment %}
   <script>
     (function () {
-      var KEY = 'theme';
+      var KEY = 'theme-override';
       var root = document.documentElement;
       var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
       var chosen = null; // 저장소를 못 쓸 때도 이번 페이지에서 고른 값은 유지한다
@@ -17,16 +17,26 @@
       var siteTheme = {
         media: media,
         saved: function () {
-          try { var t = window.localStorage.getItem(KEY); if (valid(t)) return t; } catch (e) {}
-          return chosen;
+          var t = chosen;
+          try { t = window.localStorage.getItem(KEY) || chosen; } catch (e) {}
+          if (!valid(t)) return null;
+          if (t !== siteTheme.system()) return t;
+          siteTheme.clear();
+          return null;
         },
         system: function () { return media && media.matches ? 'dark' : 'light'; },
         apply: function (t) { root.setAttribute('data-theme', t); },
+        clear: function () {
+          chosen = null;
+          try { window.localStorage.removeItem(KEY); } catch (e) {}
+        },
         save: function (t) {
+          if (t === siteTheme.system()) { siteTheme.clear(); return; }
           chosen = t;
           try { window.localStorage.setItem(KEY, t); } catch (e) {}
         }
       };
+      try { window.localStorage.removeItem('theme'); } catch (e) {} // 예전 방식으로 고정된 값
       siteTheme.apply(siteTheme.saved() || siteTheme.system());
       window.siteTheme = siteTheme;
     })();
