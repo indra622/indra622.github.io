@@ -1,0 +1,1 @@
+globalThis.Discovery = Object.freeze({recent:()=>["AcOgIBBR3n8","feFgvZRx7Gk","VRP6MsTGD9o","00Ah_iwc4gc","_g5aN8M_JCc","QuG2vPB-BME","VqXJJq-sQt8","WQ5AhrvPJNQ","ke0Hx4tf7xQ","WwLdAvTfH04","SKVELB4qqOo","wb5zDL8WJtI","4P5zE_4Wyqc","YTen4vzlAW0"]});
