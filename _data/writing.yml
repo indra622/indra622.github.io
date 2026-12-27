@@ -9,4 +9,4 @@ series:
   - title: "책이 남긴 생각"
     url: "/books-that-left-thoughts"
     summary: "책을 읽고 남은 질문과 생각을 기록하는 연재."
-    has_public_posts: false
+    has_public_posts: true

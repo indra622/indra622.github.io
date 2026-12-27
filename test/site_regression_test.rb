@@ -218,18 +218,19 @@ class SiteRegressionTest < Minitest::Test
     assert_includes ROOT.join('teaching.html').read(encoding: 'UTF-8'), "'/#{sample_path}' | relative_url"
   end
 
-  def test_books_series_stays_out_of_the_main_menu_until_it_has_public_posts
+  def test_books_series_has_public_excerpts_and_stays_under_the_writing_menu
     nav = YAML.safe_load(ROOT.join('_data/navigation.yml').read(encoding: 'UTF-8'))
     writing = YAML.safe_load(ROOT.join('_data/writing.yml').read(encoding: 'UTF-8'))
 
     books = writing['series'].find { |item| item['url'] == '/books-that-left-thoughts' }
-    refute_nil books, 'books series should stay registered so it can be promoted later'
+    refute_nil books, 'books series should stay registered'
 
     next_menu_titles = nav['main'].map { |item| item['title'] }
     refute_includes next_menu_titles, '책이 남긴 생각'
 
-    assert_equal false, books['has_public_posts'],
-                 'flip this flag once the series has public posts, then promote it in the menu'
+    assert_equal true, books['has_public_posts']
+    page = ROOT.join('books-that-left-thoughts.html').read(encoding: 'UTF-8')
+    assert_operator page.scan('<article class="work-item"').size, :>=, 1
   end
 
   def test_pages_declare_a_language_and_avoid_inflated_wording
