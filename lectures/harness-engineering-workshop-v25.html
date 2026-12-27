@@ -127,6 +127,11 @@ html, body { margin: 0; height: 100%; background: var(--surround); font-family: 
   .deck.notes-open .controls { grid-row: 3; }
 }
 
+@media (max-width: 380px) {
+  .controls { gap: 6px; padding: 0 8px; }
+  .controls .ctl { min-width: 48px; padding: 0 6px; }
+}
+
 /* block layout honours justify-items in current Chrome, so reset the grid centring */
 html:not(.js) .viewport { display: block; overflow-y: auto; container-type: inline-size; place-items: normal; }
 html:not(.js) .stage { width: 100%; }

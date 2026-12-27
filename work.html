@@ -3,7 +3,7 @@ layout: page
 title: Work
 description: Selected work by Hosung Park, including a CEO agent, sales process improvement, and VoxDelta.
 lang: ko
-background: '/img/bg-index.jpg'
+background: '/img/bg-index.webp'
 compact_header: true
 ---
 
@@ -15,7 +15,7 @@ compact_header: true
   <div class="work-list">
     {% for item in site.data.work.items %}
     <article class="work-item{% if item.status == 'draft' %} work-item--draft{% endif %}" id="{{ item.id }}">
-      <h3>{{ item.title }}</h3>
+      <h2>{{ item.title }}</h2>
       {% if item.meta %}<div class="work-meta">{{ item.meta }}</div>{% endif %}
       {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
       {% if item.details and item.details.size > 0 %}

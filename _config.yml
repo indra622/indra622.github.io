@@ -17,6 +17,20 @@ linkedin_username:  indra622
 google_analytics:   G-8C8KDEDWBR # out your google-analytics code
 
 # Build settings
+lang: ko
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /img/bg-index.jpg
+exclude:
+  - PORTFOLIO_CONTENT_TODO.md
+  - test
+  - bin
+  - gulpfile.js
+  - jekyll-theme-clean-blog.gemspec
+  - package.json
+  - package-lock.json
 markdown:           kramdown
 paginate:           5
 paginate_path:      "/posts/page:num/"

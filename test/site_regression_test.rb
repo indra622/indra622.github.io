@@ -1,5 +1,8 @@
 require 'minitest/autorun'
+require 'cgi'
 require 'date'
+require 'jekyll'
+require 'tmpdir'
 require 'pathname'
 require 'yaml'
 
@@ -27,10 +30,35 @@ class SiteRegressionTest < Minitest::Test
     assert_match(/\{\% endif \%\}\s*\z/, analytics)
   end
 
-  def test_head_meta_description_prefers_explicit_page_descriptions
-    head = ROOT.join('_includes/head.html').read(encoding: 'UTF-8')
+  def test_built_site_metadata_and_public_files
+    Dir.mktmpdir('.site-test-', ROOT.to_s) do |destination|
+      config = Jekyll.configuration('source' => ROOT.to_s, 'destination' => destination, 'quiet' => true)
+      Jekyll::Site.new(config).process
+      output = Pathname(destination)
 
-    assert_includes head, "page.description | default: page.description_eng | default: page.excerpt | default: site.description"
+      %w[index about about-en work teaching contact personal-ai-literacy].each do |slug|
+        file = "#{slug}.html"
+        html = output.join(file).read
+        front_matter = ROOT.join(file).read[/\A---\n(.*?)\n---\n/m, 1]
+        description = YAML.safe_load(front_matter)['description']
+        descriptions = html.scan(/<meta name="description" content="([^"]*)"/).flatten
+        assert_equal [description], descriptions.map { |value| CGI.unescapeHTML(value) }, file
+        assert_equal 1, html.scan(/<link rel="canonical"/).size, file
+        assert_equal ['summary_large_image'], html.scan(/<meta name="twitter:card" content="([^"]*)"/).flatten, file
+        assert_equal 1, html.scan(/<meta property="og:image"/).size, file
+      end
+
+      %w[about about-en].each do |slug|
+        html = output.join("#{slug}.html").read
+        %w[about about-en].each do |target|
+          canonical = output.join("#{target}.html").read[/<link rel="canonical" href="([^"]+)"/, 1]
+          assert_includes html, %(hreflang="#{target == 'about' ? 'ko' : 'en'}" href="#{canonical}")
+        end
+      end
+      refute_includes output.join('index.html').read, '<link rel="alternate" hreflang='
+      refute output.join('PORTFOLIO_CONTENT_TODO.md').exist?
+      refute output.join('test').exist?
+    end
   end
 
   def test_primary_pages_define_explicit_descriptions

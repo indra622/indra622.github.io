@@ -11,6 +11,24 @@ document.addEventListener('DOMContentLoaded', function() {
   const mainNav = document.getElementById('mainNav');
   if (!mainNav) return;
 
+  const menu = document.getElementById('navbarResponsive');
+  const toggler = mainNav.querySelector('.navbar-toggler');
+  function closeMenu() {
+    if (menu.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+    }
+  }
+
+  mainNav.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && menu.classList.contains('show')) {
+      closeMenu();
+      toggler.focus();
+    }
+  });
+  mainNav.addEventListener('focusout', function(event) {
+    if (event.relatedTarget && !mainNav.contains(event.relatedTarget)) closeMenu();
+  });
+
   let ticking = false;
 
   function updateNavbar() {
@@ -44,27 +62,31 @@ document.addEventListener('DOMContentLoaded', function() {
   const theme = window.siteTheme;
   if (!theme) return;
 
+  const toggleBtn = document.getElementById('themeToggle');
+  if (!toggleBtn) return;
+
+  function updatePressed() {
+    toggleBtn.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark');
+  }
+
   // Toggle between dark and light; only an explicit choice is saved
   function toggleTheme() {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     theme.apply(newTheme);
     theme.save(newTheme);
+    updatePressed();
   }
 
-  // Set up toggle button after DOM loads
-  document.addEventListener('DOMContentLoaded', function() {
-    const toggleBtn = document.getElementById('themeToggle');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', toggleTheme);
-    }
-  });
+  updatePressed();
+  toggleBtn.addEventListener('click', toggleTheme);
 
   // Follow system theme changes until the user picks one
   if (theme.media && theme.media.addEventListener) {
     theme.media.addEventListener('change', function() {
       if (!theme.saved()) {
         theme.apply(theme.system());
+        updatePressed();
       }
     });
   }

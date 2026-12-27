@@ -9,10 +9,8 @@ h1, h2, h3, h4, h5, h6, p, blockquote, pre, ul, ol, dl, figure {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 8.5rem;
 }
-
-/* Import Highlight */
-@import "../assets/css/syntax.css";
 
 /* Import Dark Mode */
 @import "darkmode";
@@ -168,6 +166,12 @@ footer {
   background-image: var(--masthead-bg);
 }
 
+@media (max-width: 767.98px) {
+  header.masthead .page-heading {
+    padding: 2rem 0;
+  }
+}
+
 /* 내부 페이지(front matter compact_header: true)는 사진 높이만 줄여 본문이 첫 화면에 보이게 한다.
    padding-top 은 고정 내비게이션 높이만큼 남겨 제목과 겹치지 않게 한다. */
 header.masthead.masthead--compact {
@@ -232,6 +236,13 @@ hr {
   /* Override the slide-in animation */
   transform: none !important;
 
+  @media (max-width: 991.98px) {
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    scroll-padding-block: 0.5rem;
+  }
+
   .navbar-brand {
     font-size: 1.1rem;
   }
@@ -243,7 +254,7 @@ hr {
         font-size: 0.85rem;
 
         &.active {
-          color: #0085A1 !important;
+          color: var(--reading-link-color) !important;
           text-decoration: underline;
           text-underline-offset: 0.35rem;
         }
@@ -312,7 +323,7 @@ hr {
 
 .section-kicker,
 .work-meta {
-  color: var(--link-color, #0085A1);
+  color: var(--link-hover);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -354,7 +365,7 @@ hr {
   border-left: 4px solid var(--link-color, #0085A1);
   border-radius: 12px;
 
-  h3 {
+  h2, h3 {
     margin: 0.35rem 0 0.75rem;
     font-size: 1.45rem;
   }

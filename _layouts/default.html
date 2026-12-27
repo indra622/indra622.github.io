@@ -5,7 +5,7 @@
 {% include head.html %}
 
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">{% if page.lang == 'en' %}Skip to content{% else %}본문으로 건너뛰기{% endif %}</a>
 
   {% include navbar.html %}
 

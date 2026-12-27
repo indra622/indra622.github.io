@@ -6,9 +6,9 @@
   --bg-color: #fff;
   --bg-secondary: #f8f9fa;
   --text-color: #212529;
-  --text-muted: #6c757d;
+  --text-muted: #636c74;
   --heading-color: #343a40;
-  --link-color: #0085A1;
+  --link-color: #00768f;
   --link-hover: #00657a;
   --border-color: #dee2e6;
   --card-bg: #fff;
@@ -155,8 +155,9 @@ footer {
     transform: scale(1.1);
   }
 
-  &:focus {
-    outline: none;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 
   .fa-sun {
