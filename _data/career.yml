@@ -3,7 +3,7 @@ ko:
   title: "경력"
   items:
     - year: "2025.12 – 현재"
-      position: "삼성화재 AI추진팀 AI개발파트 장기계약영업유닛"
+      position: "삼성화재 AI개발파트 장기계약영업유닛"
     - year: "2025년 11월까지"
       position: "KB국민은행 금융AI2센터 금융상담 에이전트 개발팀"
     - year: "2023 – 2024"
@@ -11,7 +11,7 @@ ko:
     - year: "2023.08 – 2024"
       position: "KB국민은행 금융AI센터 AI선행기술팀"
     - year: "2015.01 – 02"
-      position: "Naver Labs 음성인식 엔지니어 인턴"
+      position: "네이버 음성인식 엔지니어 인턴"
     - year: "2013.08 – 2014.08"
       position: "Microsoft Student Partner"
 
@@ -27,6 +27,6 @@ en:
     - year: "Aug 2023 – 2024"
       position: "Advanced AI Technology Team, Financial AI Center, KB Kookmin Bank"
     - year: "Jan – Feb 2015"
-      position: "Speech Recognition Engineering Intern, Naver Labs"
+      position: "Speech Recognition Engineering Intern, Naver"
     - year: "Aug 2013 – Aug 2014"
       position: "Microsoft Student Partner"

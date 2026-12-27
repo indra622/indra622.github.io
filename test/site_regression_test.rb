@@ -7,6 +7,8 @@ require 'tmpdir'
 require 'pathname'
 require 'yaml'
 
+Encoding.default_external = Encoding::UTF_8
+
 class SiteRegressionTest < Minitest::Test
   ROOT = Pathname(__dir__).join('..').expand_path
 
