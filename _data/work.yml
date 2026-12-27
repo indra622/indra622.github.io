@@ -6,13 +6,34 @@
 #     내용이 확정되면 details 를 채우고 status 를 published 로 바꾸면 된다.
 # note: 아직 확인되지 않은 내용에 대한 안내 문구. 비워두면 노출되지 않는다.
 # home_summary: 홈 화면용 짧은 설명(선택). 없으면 summary 를 그대로 쓴다. 문장으로 끝나게 쓴다.
+# aliases: 예전 주소(#...)로 들어온 링크가 계속 열리도록 남겨 두는 id 목록(선택).
 # show_on_home: false 로 두면 홈 화면에서는 빼고 Work 페이지에만 보여 준다. 적지 않으면 홈에도 보인다.
 
 items:
+  - id: "ai-advisor"
+    aliases: ["sales-pi"]
+    title: "AI Advisor"
+    meta: "영업 현장 지원"
+    status: "draft"
+    summary: >-
+      보험 설계사의 상담 준비를 돕는 AI 과제에 개발자로 참여하고 있다.
+      설계사는 AI가 맡은 고객 역할과 대화하면서, 실제 고객을 만나기 전에 할 말을 연습한다.
+    note: "회사 과제라 공개할 수 있는 만큼만 적는다."
+
+  - id: "sales-management-insight"
+    title: "영업관리인사이트"
+    meta: "영업 관리자 지원"
+    status: "draft"
+    summary: >-
+      영업 관리자가 설계사를 챙길 때 쓰는 AI 과제에 개발자로 참여하고 있다.
+      먼저 만날 사람을 고르고, 시상 현황을 살피고, 필요한 영업 자료를 찾는 일을 돕는다.
+    note: "회사 과제라 공개할 수 있는 만큼만 적는다."
+
   - id: "ceo-agent"
     title: "CEO 에이전트"
     meta: "요구사항 정의"
     status: "published"
+    show_on_home: false
     summary: >-
       CEO를 직접 만나 업무를 어떤 순서로 처리하는지, 그때 무엇을 보고 판단하는지 들었다.
       들은 내용을 에이전트가 따를 수 있는 요구사항과 판단 기준으로 옮기는 데 시간을 가장 많이 썼다.
@@ -27,14 +48,6 @@ items:
       - "결과물을 보여주고 받은 피드백을 판단 기준과 예외 처리에 반영했다. 이 과정을 여러 번 돌렸다."
       - "에이전트가 대신할 범위와 사람이 결정할 범위를 나눠 두고 시작했다."
     note: "공개할 수 있는 결과가 정리되면 여기에 덧붙인다."
-
-  - id: "sales-pi"
-    title: "영업 PI"
-    meta: "프로세스 개선"
-    status: "draft"
-    summary: >-
-      영업 업무 프로세스를 개선하는 과제에 AI 개발자로 참여하고 있다.
-    note: "공개할 수 있는 범위를 확인하는 중이라 아직 한 줄만 적어 둔다."
 
   - id: "voxdelta"
     title: "VoxDelta"

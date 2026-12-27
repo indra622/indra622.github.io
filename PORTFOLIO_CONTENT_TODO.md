@@ -20,11 +20,11 @@ and turning that plus the feedback into requirements and decision criteria. Stil
 - Anything about scope or outcome that can be public:
 - Any public link, demo, or screenshot:
 
-### 영업 PI (`_data/work.yml`, status: draft)
+### AI Advisor, 영업관리인사이트 (formerly 영업 PI, `_data/work.yml`, status: draft)
 
-Currently a single neutral sentence. Confirm or replace all of the following before publishing:
+Currently two short, general sentences each. Confirm or replace all of the following before publishing:
 
-- Is "영업 업무 프로세스를 개선하는 과제" an accurate one-line description?
+- Are the two short descriptions accurate and public-safe?
 - Public-safe project name:
 - Exact role:
 - Period that can be public:

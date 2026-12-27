@@ -77,7 +77,9 @@ class SiteRegressionTest < Minitest::Test
       home = output.join('index.html').read
       work = output.join('work.html').read
       refute_includes home, 'VoxDelta'
-      %w[ceo-agent sales-pi].each { |id| assert_includes home, %(href="/work##{id}") }
+      refute_includes home, 'CEO 에이전트'
+      %w[ai-advisor sales-management-insight].each { |id| assert_includes home, %(href="/work##{id}") }
+      %w[ceo-agent sales-pi].each { |id| assert_includes work, %(id="#{id}") }
       assert_includes home, 'href="/teaching#teaching-sample-title"'
       assert_includes home, 'href="/2020/12/19/let-us-explore-perplexity.html#entropy"'
       assert_includes output.join('teaching.html').read, 'id="teaching-sample-title"'
@@ -100,7 +102,7 @@ class SiteRegressionTest < Minitest::Test
   def test_primary_pages_define_explicit_descriptions
     {
       'index.html' => 'AI engineer at Samsung Fire & Marine Insurance, working on agents, process improvement, and internal AI education.',
-      'work.html' => 'Selected work by Hosung Park, including a CEO agent, sales process improvement, and VoxDelta.',
+      'work.html' => 'Selected work by Hosung Park, including AI tools for insurance sales, AI agents, and speech projects.',
       'teaching.html' => 'Internal AI teaching by Hosung Park, including Claude Code sessions for executives and speech recognition courses.',
       'about.html' => 'Profile of Hosung Park, covering AI engineering, OpenClaw contributions, career, and teaching experience.',
       'about-en.html' => 'English profile for Hosung Park, covering AI engineering, OpenClaw contributions, speech recognition, and NLP work.',
@@ -166,7 +168,7 @@ class SiteRegressionTest < Minitest::Test
   def test_work_data_only_lists_the_approved_projects
     work = YAML.safe_load(ROOT.join('_data/work.yml').read(encoding: 'UTF-8'))
 
-    assert_equal ['CEO 에이전트', '영업 PI', 'VoxDelta'], work['items'].map { |item| item['title'] }
+    assert_equal ['AI Advisor', '영업관리인사이트', 'CEO 에이전트', 'VoxDelta'], work['items'].map { |item| item['title'] }
 
     work['items'].each do |item|
       assert_includes %w[published draft], item['status'], "unexpected status for #{item['title']}"
@@ -203,7 +205,7 @@ class SiteRegressionTest < Minitest::Test
     work = YAML.safe_load(ROOT.join('_data/work.yml').read(encoding: 'UTF-8'))
     hidden = work['items'].select { |item| item['show_on_home'] == false }.map { |item| item['title'] }
 
-    assert_equal ['VoxDelta'], hidden, 'only VoxDelta should be hidden from the home page'
+    assert_equal ['CEO 에이전트', 'VoxDelta'], hidden, 'only CEO 에이전트 and VoxDelta should be hidden from the home page'
     assert_includes ROOT.join('index.html').read(encoding: 'UTF-8'), 'item.show_on_home == false'
   end
 

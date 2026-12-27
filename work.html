@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 작업
-description: Selected work by Hosung Park, including a CEO agent, sales process improvement, and VoxDelta.
+description: Selected work by Hosung Park, including AI tools for insurance sales, AI agents, and speech projects.
 lang: ko
 work_index: true
 sections:
@@ -16,6 +16,7 @@ sections:
 <section class="portfolio-section" aria-label="작업 목록">
   {% for item in site.data.work.items %}
     <article class="work-item{% if item.status == 'draft' %} work-item--draft{% endif %}" id="{{ item.id }}">
+      {% for alias in item.aliases %}<span id="{{ alias }}"></span>{% endfor %}
       <h2>{{ item.title }}</h2>
       {% if item.meta %}<div class="work-meta">{{ item.meta }}</div>{% endif %}
       {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
