@@ -3,27 +3,27 @@ layout: page
 title: 직접 쓰는 AI교양
 description: Notes from 직접 쓰는 AI교양, a series reading AI papers and tech reports firsthand.
 lang: ko
-background: '/img/bg-index.webp'
-compact_header: true
+sections:
+  why: 쓰는 이유
+  selected: 골라 둔 글
+  other-series: 다른 연재
 ---
 
 <section class="ai-literacy-content">
   <div class="section-intro">
     <p>AI 논문, 테크리포트, 서비스 출시 소식 같은 것을 AI를 쓰지 않고 직접 읽은 다음 내 말로 요약하는 연재다. 지금은 X에 연재하고 있다.</p>
 
-    <p>AI가 해주는 요약은 빠르고 대체로 정확한데, 읽고 나면 남는 게 없었다. 그래서 왜 나왔고 어떻게 동작하고 뭐가 좋은지를 직접 따라가 보기로 했다.</p>
+    <p id="why" class="reason">AI가 해주는 요약은 빠르고 대체로 정확한데, 읽고 나면 남는 게 없었다. 그래서 왜 나왔고 어떻게 동작하고 뭐가 좋은지를 직접 따라가 보기로 했다.</p>
 
     <p>쓸 때 지키는 것은 세 가지다. 배경지식이 없어도 읽을 수 있게 쉬운 단어와 구어체로 쓴다. 성능 수치보다 맥락과 어디에 쓸 수 있는지를 먼저 본다. 그리고 가끔은 그냥 재미있어 보이는 것도 올린다. 주관적인 해석이 섞여 있다.</p>
   </div>
 
-  <hr>
-
   <div class="section-selected-readings">
-    <h2>골라 둔 글</h2>
-    <p class="readings-note">연재는 X에서 이어지고, 이 목록은 그때그때 바꾼다.</p>
+    <h2 id="selected">골라 둔 글</h2>
+    <p class="readings-note">연재는 <a href="https://x.com/Kresnik_00">X</a>에서 이어지고, 이 목록은 그때그때 바꾼다. 아래에는 내 메모와 원문 링크를 함께 뒀다.</p>
 
-    <div class="readings-list">
-      <div class="reading-item">
+    <ol class="readings-list" role="list">
+      <li class="reading-item">
         <p class="reading-text">
           모델이 의도한 범위 안에서 행동하는지 OpenAI가 어떻게 확인하는지 읽었다.
           정해진 시험 문제, 학습과 실제 사용 관찰, 실패를 찾아보는 점검이 서로 무엇을 보완하는지 정리했다.
@@ -32,9 +32,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           모델 행동을 확인하는 세 가지 방법 &mdash; OpenAI
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           플레이모어의 한국어 음성 합성 데모를 안드로이드와 맥에서 써 봤다.
           브라우저 안에서 소리를 만드는 방식과 예시 밖 문장에서 들리는 어색함을 정리했다.
@@ -43,9 +43,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           브라우저 한국어 음성 합성 &mdash; 플레이모어
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           가상 마이크 신호로 빔포밍을 보완하는 Virtual-Flow를 읽었다.
           물리 센서를 늘리는 것과 학습으로 가상 채널을 만드는 것의 차이를 짚었다.
@@ -54,20 +54,20 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           Virtual-Flow &mdash; arXiv 2611.11130
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           Google AI Edge Gallery의 온디바이스 음성 대화 사례를 읽었다.
-          작은 음성인식·언어·합성 모델을 연결하는 구성과 기기 내 실행의 의미를 정리했다.
+          작은 음성인식 모델과 언어모델, 음성 합성 모델을 연결하는 구성과 기기 내 실행의 의미를 정리했다.
         </p>
         <a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/"
            class="reading-link" target="_blank" rel="noopener noreferrer">
           온디바이스 음성 대화 &mdash; Google Developers Blog
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           다양한 소리를 공통 표현으로 학습하는 AudioFM을 읽었다.
           음성과 환경음에서 중요한 정보가 어떻게 달라지는지, 평가 조건과 함께 정리했다.
@@ -76,9 +76,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           AudioFM &mdash; arXiv 2610.34183
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           목차에서 관련 절을 찾는 STAIR를 읽었다.
           문서 구조와 추가 학습이라는 전제를 살피고, 검색 방식의 개선과 RAG 대체 주장을 구분했다.
@@ -87,9 +87,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           STAIR &mdash; arXiv 2609.03874
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           신경망 해석에 관한 Goodfire의 가설과 반론을 읽었다.
           그럴듯한 설명과 실험으로 검증한 설명을 구분하는 기준을 짚었다.
@@ -102,9 +102,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           반론 &mdash; Leo Gao
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           안드로이드 화면 조작을 코딩 에이전트와 연결하는 ARTEMIS를 읽었다.
           기기에서 앱을 테스트하고 로그를 수집하는 구조와 실행 방식의 차이를 정리했다.
@@ -113,20 +113,20 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           ARTEMIS &mdash; Google GitHub
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           Git에 작업 기록과 실험 결과를 쌓아 여러 에이전트가 발견과 실패를 이어받는 GitSwarm을 읽었다.
-          AI교양에서는 협업 방식과 실제 서비스에 필요한 시간·자원 비용을 짚었다.
+          AI교양에서는 협업 방식과 실제 서비스에 필요한 시간과 자원 비용을 짚었다.
         </p>
         <a href="https://arxiv.org/abs/2610.04862"
            class="reading-link" target="_blank" rel="noopener noreferrer">
           GitSwarm &mdash; arXiv 2610.04862
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           zerobrew는 Homebrew 패키지 설치에 병렬 처리와 캐시 재사용을 적용한 도구다.
           AI교양에서는 기존 아이디어를 다른 문제에 응용한 사례로 다뤘다.
@@ -135,9 +135,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           zerobrew &mdash; GitHub
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           구글에서 gemma3의 전 제품군의 작동과정을 볼 수 있는 gemma-scope-2를 공개했습니다.
           AI는 블랙박스일 수 밖에 없다는 편견에 대한 도전인 것 같고,
@@ -148,9 +148,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           Gemma Scope 2 &mdash; DeepMind Blog
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           안드레이 카파시가 AI와 함께하는 개발에 대한 본인의 의견을 내비쳤습니다.
           단시간에 벌어지는 개발자의 역할에 대한 급격한 변화에 어느 정도 두려움이 있는 것으로 보여요.
@@ -161,9 +161,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           Andrej Karpathy on X
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           요청을 단순히 여러 번 하는 걸로도 성능이 증가되는걸 확인했다는 논문입니다.
           저와 이 논문을 같이 읽으신 분이 한 말씀이 인상적이었어요.
@@ -173,9 +173,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           arXiv 2512.14982
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           오토리그레시브의 품질과, 디퓨전의 속도를 동시에 가져가보겠다는 욕심 가득한 발상이 기반인 NVIDIA의 논문입니다.
           토큰 후보들을 뽑는건 디퓨전 방식으로 뽑고, 최종 출력은 순차적으로 뽑아낸다는 아이디어인데요,
@@ -185,9 +185,9 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           arXiv 2511.08923
         </a>
-      </div>
+      </li>
 
-      <div class="reading-item">
+      <li class="reading-item">
         <p class="reading-text">
           비정형 데이터를 기반으로 리트리벌을 만들고, 하이브리드 서치와 GraphRAG를 지원하며,
           리액트와 도구호출이 가능한 에이전트를 만들 수 있는 텐센트의 레포가 공개되었습니다.
@@ -197,18 +197,17 @@ compact_header: true
            class="reading-link" target="_blank" rel="noopener noreferrer">
           WeKnora &mdash; Tencent GitHub
         </a>
-      </div>
-    </div>
+      </li>
+    </ol>
 
     <p class="readings-note">
-      <a href="https://x.com/Kresnik_00" class="threads-link" target="_blank" rel="noopener noreferrer">X에서 연재 보기</a>
+      <a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X에서 연재 보기</a>
     </p>
   </div>
 
-  <hr>
-
   <div class="section-other-series">
-    <h2>다른 연재</h2>
+    <h2 id="other-series">다른 연재</h2>
+    <p><a href="{{ '/hosungtube/' | relative_url }}">호성튜브</a>에는 직접 쓰는 AI교양 글에 맞춰 고른 영상을 모아 뒀다.</p>
     <ul class="plain-list other-series-list">
       {% for item in site.data.writing.series %}
         {% unless item.url == '/personal-ai-literacy' %}

@@ -1,0 +1,121 @@
+.opening, .speech { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.opening {
+  padding-block: 64px;
+
+  h1 {
+    font-size: clamp(3.75rem, 7vw, 6.25rem);
+    line-height: 1.12;
+    letter-spacing: -.05em;
+    word-spacing: .04em;
+    margin-bottom: 40px;
+  }
+  .ink { position: relative; color: var(--blue); white-space: nowrap; }
+  .ink svg {
+    position: absolute;
+    top: 97%;
+    left: 0;
+    width: 95%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  p { max-width: 26em; font-size: 1.1875rem; line-height: 1.75; }
+}
+.byline {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  a { color: var(--ink); font-size: 1.0625rem; padding-block: 4px; }
+  a:hover, a::after { color: var(--blue); }
+}
+.portrait {
+  position: relative;
+  svg { position: absolute; width: 100%; top: 0; color: var(--blue); }
+  img { width: 78%; margin-inline: auto; position: relative; }
+}
+
+.speech {
+  border-top: 1px solid var(--ink);
+  padding-block: 48px;
+  h2 { margin-bottom: 12px; }
+  .forward { margin-top: 16px; font-size: 1rem; }
+}
+.example {
+  color: var(--ink);
+  p { margin-top: 16px; color: var(--muted); font-size: 1rem; }
+}
+.utterance {
+  font: 800 clamp(2rem, 4.15vw, 3.75rem)/1.25 var(--heading);
+  letter-spacing: -.035em;
+  word-spacing: .13em;
+  svg { width: 7em; color: var(--blue); margin-top: 4px; }
+  .direct, button[aria-pressed=false] ~ svg .via { stroke: var(--line); }
+  button[aria-pressed=false] ~ svg .direct { stroke: currentColor; }
+  button {
+    display: inline-grid;
+    place-content: center;
+    vertical-align: baseline;
+    width: 1.22em;
+    height: 1.22em;
+    background: var(--blue);
+    color: var(--paper);
+    border: 2px solid var(--blue);
+    line-height: 1;
+    transform: rotate(-4deg);
+  }
+  button[aria-pressed=false] { background: none; color: var(--blue); border-style: dashed; transform: none; }
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  padding-block: 40px 48px;
+  border-top: 1px solid var(--ink);
+  h2 { font-size: 1.25rem; color: var(--blue); }
+  h2 .forward { font-weight: 800; }
+  h2 .forward::after { width: .65em; height: .65em; }
+  h3 { font-size: clamp(1.5rem, 2.15vw, 1.875rem); }
+  h3 a { color: var(--ink); font-weight: 800; }
+  h3 a:hover { color: var(--blue); }
+}
+.entry {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 2fr 3fr;
+  > :first-child { padding-right: 32px; }
+  .work-meta { margin-top: 8px; }
+  p + .forward, .forward + .forward { font-size: 1rem; margin: 12px 16px 0 0; }
+}
+.entry + .entry { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px; }
+
+@media (max-width: 1055px) {
+  .opening { grid-template-columns: 6fr 5fr; padding-block: 48px; }
+  .opening p { padding-right: 16px; font-size: 1.0625rem; }
+  .portrait img { width: 87%; }
+  .speech { grid-template-columns: 5fr 6fr; gap: 16px; }
+  .chapter { grid-template-columns: 1fr 4fr; }
+  .entry { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 671px) {
+  .opening, .chapter, .speech { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
+  .opening h1 { font-size: clamp(3rem, 16vw, 5.25rem); margin-bottom: 32px; }
+  .opening p { padding: 0; }
+  .byline { margin-top: 16px; }
+  .byline a { font-size: 1rem; }
+  .portrait { width: 100%; max-width: 400px; margin-inline: auto; }
+  .portrait img { width: 75%; }
+  .example p { font-size: .9375rem; margin-top: 12px; }
+  .utterance { font-size: clamp(2rem, 10.5vw, 3rem); }
+  .chapter h2 { font-size: 1.0625rem; }
+  .entry + .entry { margin-top: 24px; padding-top: 24px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink path { stroke-dasharray: 1; animation: underline .75s ease-out; }
+  @keyframes underline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .forward::after, .utterance button { transition: transform .16s ease; }
+  .forward:hover::after { transform: translate(2px, -2px); }
+  .utterance button:enabled:hover { transform: rotate(0) translateY(-2px); }
+}

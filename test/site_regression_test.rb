@@ -1,3 +1,4 @@
+require 'bundler/setup'
 require 'minitest/autorun'
 require 'cgi'
 require 'date'
@@ -31,12 +32,12 @@ class SiteRegressionTest < Minitest::Test
   end
 
   def test_built_site_metadata_and_public_files
-    Dir.mktmpdir('.site-test-', ROOT.to_s) do |destination|
+    Dir.mktmpdir('site-test-') do |destination|
       config = Jekyll.configuration('source' => ROOT.to_s, 'destination' => destination, 'quiet' => true)
       Jekyll::Site.new(config).process
       output = Pathname(destination)
 
-      %w[index about about-en work teaching contact personal-ai-literacy].each do |slug|
+      %w[index about about-en work teaching contact personal-ai-literacy books-that-left-thoughts].each do |slug|
         file = "#{slug}.html"
         html = output.join(file).read
         front_matter = ROOT.join(file).read[/\A---\n(.*?)\n---\n/m, 1]
@@ -46,6 +47,11 @@ class SiteRegressionTest < Minitest::Test
         assert_equal 1, html.scan(/<link rel="canonical"/).size, file
         assert_equal ['summary_large_image'], html.scan(/<meta name="twitter:card" content="([^"]*)"/).flatten, file
         assert_equal 1, html.scan(/<meta property="og:image"/).size, file
+        assert_equal 1, html.scan(/<h1\b/).size, file
+        assert_includes html, 'href="#main-content"', file
+        assert_includes html, 'id="main-content"', file
+        assert_includes html, 'href="https://github.com/sponsors/indra622"', file
+        refute_match(/\u00b7|&middot;|&#183;/i, html, file)
       end
 
       %w[about about-en].each do |slug|
@@ -58,6 +64,34 @@ class SiteRegressionTest < Minitest::Test
       refute_includes output.join('index.html').read, '<link rel="alternate" hreflang='
       refute output.join('PORTFOLIO_CONTENT_TODO.md').exist?
       refute output.join('test').exist?
+      refute output.join('DESIGN.md').exist?
+      assert output.join('og/hosung.png').file?
+      assert output.join('404.html').file?
+      assert_includes output.join('about.html').read, '박사과정에서 9개, 석사과정에서 4개'
+      assert_includes output.join('about-en.html').read, 'nine government and industry speech recognition projects'
+      assert_includes output.join('contact.html').read, 'https://www.linkedin.com/in/parkhosung'
+      assert_includes output.join('contact.html').read, 'https://www.linkedin.com/in/indra622'
+
+      home = output.join('index.html').read
+      work = output.join('work.html').read
+      refute_includes home, 'VoxDelta'
+      %w[ceo-agent sales-pi].each { |id| assert_includes home, %(href="/work##{id}") }
+      assert_includes home, 'href="/teaching#teaching-sample-title"'
+      assert_includes home, 'href="/2020/12/19/let-us-explore-perplexity.html#entropy"'
+      assert_includes output.join('teaching.html').read, 'id="teaching-sample-title"'
+      data = YAML.safe_load(ROOT.join('_data/work.yml').read)
+      (data['items'] + data['projects']).each do |item|
+        assert_includes work, %(id="#{item['id']}")
+        assert_includes CGI.unescapeHTML(work), item['title']
+        assert_includes work, item['url'] if item['url']
+      end
+      %w[about about-en].zip(%w[Hosung_CV.pdf Hosung_CV_EN.pdf]).each do |slug, pdf|
+        assert_includes output.join("#{slug}.html").read, %(href="/misc/#{pdf}")
+        assert_equal ROOT.join('misc', pdf).binread, output.join('misc', pdf).binread
+      end
+      assert output.join('posts/page2/index.html').file?
+      assert_includes output.join('2020/12/19/let-us-explore-perplexity.html').read, 'id="entropy"'
+      refute output.join('2020/12/24/let-us-study-mfcc.html').exist?
     end
   end
 
@@ -92,10 +126,11 @@ class SiteRegressionTest < Minitest::Test
   def test_shared_scss_contains_extracted_page_styles
     styles = ROOT.join('_sass/_feature-pages.scss').read(encoding: 'UTF-8')
     %w[
-      .container_my
-      .books-content
-      .ai-literacy-content
-      .threads-link
+      .history
+      .section-intro
+      .series-backlink
+      .reading-link
+      .post-body
     ].each do |selector|
       assert_includes styles, selector, "missing extracted selector #{selector}"
     end
@@ -107,6 +142,7 @@ class SiteRegressionTest < Minitest::Test
     assert_equal %w[About Work Teaching Writing Contact],
                  nav['main'].map { |item| item['title'] },
                  'main navigation no longer matches the approved Work/Teaching/Writing/About/Contact structure'
+    assert_equal %w[소개 작업 교육 연재 연락], nav['main'].map { |item| item['ko'] }
 
     writing = nav['main'].find { |item| item['title'] == 'Writing' }
     assert_equal '/personal-ai-literacy', writing['url'], 'Writing should link to the 직접 쓰는 AI교양 page'
@@ -140,7 +176,7 @@ class SiteRegressionTest < Minitest::Test
 
     assert_equal ['OpenClaw Contributor', 'Local Second Brain', 'Docling 문서 기여',
                   'TimesFM 3 성능 비교', 'TCP_eval', 'Qwen Hybrid Interpretability',
-                  'Simplenote·Threads → Naver Blog Drafts', 'System One·Jev 모델 스터디',
+                  'Simplenote와 Threads 글을 네이버 블로그 초안으로 옮기는 도구', 'System One, Jev 모델 스터디',
                   '업무별 AI 모델 벤치마크 탐색', 'Discord 음성 에이전트 실험',
                   '에이전트 작업 배정 비교 실험'],
                  work['projects'].map { |item| item['title'] }

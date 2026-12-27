@@ -1,47 +1,96 @@
 ---
-layout: page
+layout: home
 title: 박호성
 description: AI engineer at Samsung Fire & Marine Insurance, working on agents, process improvement, and internal AI education.
 lang: ko
-background: '/img/bg-index.webp'
 ---
 
-<section class="about-content">
-  <p>삼성화재 AI개발파트에서 AI 개발을 한다. 요구사항 문서보다 그 일을 실제로 하는 사람에게 먼저 듣고, 들은 방식을 시스템이 따를 수 있는 요구사항과 판단 기준으로 옮기는 일이 대부분이다.</p>
-
-  <p>사내에서는 AI 사내교수를 맡아 교육도 한다. 서강대학교에서 음성인식으로 박사학위를 받았다.</p>
+<section class="opening" aria-labelledby="headline">
+  <div>
+    <h1 id="headline"><span class="sr-only">박호성. </span>듣고,<br><span class="ink">옮겨 적는다.<svg viewBox="0 0 460 26" aria-hidden="true">
+      <path d="M4 19C111 5 330 0 454 10Q300 5 122 22" pathLength="1"/>
+    </svg></span></h1>
+    <p>삼성화재 AI개발파트에서 일하는 박호성이다. 요구사항 문서를 읽기 전에 그 일을 하는 사람부터 만난다. 일하는 순서와 판단 근거를 듣고, AI가 따를 수 있는 기준으로 다시 쓴다.</p>
+    <div class="byline">
+      <a class="forward" href="{{ '/about' | relative_url }}">소개 더 읽기</a>
+      <a class="cv-link" href="{{ site.data.site.external.cv_url | relative_url }}">이력서 (PDF)</a>
+    </div>
+  </div>
+  {% include portrait.html %}
 </section>
 
-<section class="portfolio-section selected-work-section" aria-labelledby="selected-work-title">
-  <h2 id="selected-work-title">작업</h2>
-  <div class="work-list">
+<section class="speech" aria-labelledby="speech-title">
+  <div class="example">
+    <div class="utterance">
+      나 밥 <button type="button" id="negation" aria-label="‘안’ 넣기" aria-pressed="true" aria-describedby="interpretation" disabled>안</button> 먹을래
+      <svg viewBox="0 0 420 60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M26 48H96M252 48H390"/>
+        <path class="via" d="M96 48C126 48 143 12 174 12S222 48 252 48"/>
+        <path class="direct" d="M96 48H252"/>
+        <g fill="var(--paper)">
+          <circle cx="26" cy="48" r="6"/><circle cx="96" cy="48" r="6"/>
+          <circle class="via" cx="174" cy="12" r="7"/>
+          <circle cx="252" cy="48" r="6"/><circle cx="390" cy="48" r="10"/><circle cx="390" cy="48" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <p id="interpretation" aria-live="polite">‘안’ 한 글자를 빼면 뜻이 반대가 된다.</p>
+  </div>
+  <div>
+    <h2 id="speech-title">‘안’을 놓치면 뜻이 뒤집힌다.</h2>
+    <p>언어모델의 성능을 설명하려고 블로그에 썼던 예다. 서강대학교에서 음성인식과 언어모델을 WFST로 결합하는 방법을 연구해 박사학위를 받았다.</p>
+    <a class="forward" href="{% post_url 2020-12-19-let-us-explore-perplexity %}#entropy">2020년 글 읽기</a>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="selected-work-title">
+  <h2 id="selected-work-title"><a class="forward" href="{{ '/work' | relative_url }}">작업</a></h2>
+  <div>
     {% for item in site.data.work.items %}
-    {% if item.show_on_home == false %}{% continue %}{% endif %}
-    <article class="work-item{% if item.status == 'draft' %} work-item--draft{% endif %}">
-      <h3><a href="{{ '/work' | relative_url }}#{{ item.id }}">{{ item.title }}</a></h3>
-      {% if item.meta %}<div class="work-meta">{{ item.meta }}</div>{% endif %}
-      {% assign home_summary = item.home_summary | default: item.summary %}
-      {% if home_summary %}<p>{{ home_summary | strip_html }}</p>{% endif %}
-    </article>
+      {% if item.show_on_home == false %}{% continue %}{% endif %}
+      <article class="entry">
+        <header>
+          <h3><a class="forward" href="{{ '/work' | relative_url }}#{{ item.id }}">{{ item.title }}</a></h3>
+          {% if item.meta %}<div class="work-meta">{{ item.meta }}</div>{% endif %}
+        </header>
+        {% assign home_summary = item.home_summary | default: item.summary %}
+        {% if home_summary %}<p>{{ home_summary | strip_html }}</p>{% endif %}
+      </article>
     {% endfor %}
   </div>
-  <p class="section-more"><a href="{{ '/work' | relative_url }}">작업 자세히 보기</a></p>
 </section>
 
-<section class="portfolio-section" aria-labelledby="home-teaching-title">
-  <h2 id="home-teaching-title">교육</h2>
-  <p>AI 사내교수로 사내 교육을 맡고 있다. CEO, CFO, CAIO를 대상으로 Claude Code 사용 교육을 진행했고, 그 전에는 음성인식 전문가 과정을 강의했다.</p>
-  <p>워크숍에서 실제로 쓴 <a href="{{ '/teaching' | relative_url }}#teaching-sample-title">하네스 엔지니어링 강의안 샘플</a>을 웹에서 볼 수 있다.</p>
-  <p class="section-more"><a href="{{ '/teaching' | relative_url }}">교육 자세히 보기</a></p>
+<section class="chapter" aria-labelledby="home-teaching-title">
+  <h2 id="home-teaching-title"><a class="forward" href="{{ '/teaching' | relative_url }}">교육</a></h2>
+  <div class="entry">
+    <h3>AI 사내교수</h3>
+    <div>
+      <p>사내 교육에서는 각자 자기 업무를 가져와서 그 자리에서 해보게 한다. CEO, CFO, CAIO를 대상으로 Claude Code 사용 교육을 진행했고, 그 전에는 음성인식 전문가 과정을 강의했다.</p>
+      <a class="forward" href="{{ '/teaching' | relative_url }}#teaching-sample-title">워크숍에서 쓴 하네스 엔지니어링 강의안 샘플</a>
+    </div>
+  </div>
 </section>
 
-<section class="portfolio-section" aria-labelledby="writing-title">
-  <h2 id="writing-title">연재</h2>
-  <p><a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X</a>에 '직접 쓰는 AI교양'을 연재하고 있다. AI 논문과 테크리포트를 AI 도움 없이 직접 읽고 내 언어로 정리하는 기록이다.</p>
-  <p class="section-more"><a href="{{ '/personal-ai-literacy' | relative_url }}">직접 쓰는 AI교양</a></p>
+<section class="chapter" aria-labelledby="writing-title">
+  <h2 id="writing-title"><a class="forward" href="{{ '/personal-ai-literacy' | relative_url }}">연재</a></h2>
+  <div class="entry">
+    <h3>직접 쓰는 AI교양</h3>
+    <div>
+      <p>AI가 해주는 요약은 빠르고 대체로 정확한데, 읽고 나면 남는 게 없었다. AI 논문과 테크리포트를 AI 도움 없이 직접 읽고 내 말로 정리해 <a href="https://x.com/Kresnik_00">X</a>에 연재하고 있다.</p>
+      <a class="forward" href="{{ '/personal-ai-literacy' | relative_url }}#selected">골라 둔 글</a>
+      <a class="forward" href="{{ '/hosungtube/' | relative_url }}">호성튜브</a>
+    </div>
+  </div>
 </section>
 
-<hr>
-<p class="cv-note">
-  <a href="{{ site.data.site.external.cv_url | relative_url }}" target="_blank" rel="noopener noreferrer" class="cv-link">이력서 (PDF)</a>
-</p>
+<section class="chapter" aria-labelledby="home-source">
+  <h2 id="home-source">오픈소스</h2>
+  <div class="entry">
+    <h3>음성인식과 OpenClaw</h3>
+    <div>
+      <p>SenseVoice에 한국어 어절 단위로 시간을 표시하는 기능을 더했다. OpenClaw에서는 도구 실행 뒤 요약이 사라지는 문제 등을 고쳤다.</p>
+      <a class="forward" href="{{ '/about' | relative_url }}#open-source">기여한 내용</a>
+      <a class="forward" href="https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean">한국어 음성인식 모델</a>
+    </div>
+  </div>
+</section>

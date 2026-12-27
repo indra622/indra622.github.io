@@ -1,0 +1,16 @@
+{% assign career = site.data.career[page.lang] %}
+{% assign education = site.data.education[page.lang] %}
+<section class="portfolio-section" aria-labelledby="career">
+  <h2 id="career">{{ career.title }}</h2>
+  <ul class="history">
+    {% for item in career.items %}
+      <li><span>{{ item.year }}</span> {{ item.position | escape }}</li>
+    {% endfor %}
+  </ul>
+  <h2 id="education">{{ education.title }}</h2>
+  <ul class="history">
+    {% for item in education.items %}
+      <li><span>{{ item.year }}</span> {{ item.degree | escape }}</li>
+    {% endfor %}
+  </ul>
+</section>

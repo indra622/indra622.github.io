@@ -1,75 +1,19 @@
-<!-- Footer -->
-
-<hr>
-
-<footer>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <ul class="list-inline text-center">
-          {% if site.email %}
-          <li class="list-inline-item">
-            <a href="mailto:{{ site.email | encode_email }}" aria-label="Email {{ site.author | escape }}">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="far fa-envelope fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.twitter_username %}
-          <li class="list-inline-item">
-            <a href="https://x.com/{{ site.twitter_username }}" aria-label="X profile">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-x-twitter fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.threads_username %}
-          <li class="list-inline-item">
-            <a href="https://www.threads.net/@{{ site.threads_username }}" aria-label="Threads profile">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-threads fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.linkedin_username %}
-          <li class="list-inline-item">
-            <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn profile">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.github_username %}
-          <li class="list-inline-item">
-            <a href="https://github.com/{{ site.github_username }}" aria-label="GitHub profile">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.huggingface_username %}
-          <li class="list-inline-item">
-            <a href="https://huggingface.co/{{ site.huggingface_username }}" aria-label="Hugging Face profile">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fas fa-face-smile fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-        </ul>
-        <p class="copyright text-muted">Copyright &copy; {{ site.author }} {{ 'now' | date: "%Y" }}</p>
-      </div>
-    </div>
+<footer class="site-footer wrap">
+  <div class="colophon">
+    <a href="{{ '/' | relative_url }}" lang="en">© {{ site.author }} {{ 'now' | date: '%Y' }}</a>
+    <a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a>
   </div>
+  <nav lang="en" aria-label="Profiles">
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://huggingface.co/{{ site.huggingface_username }}">Hugging Face</a>
+    <a href="https://x.com/{{ site.twitter_username }}">X</a>
+    <a href="https://www.threads.net/@{{ site.threads_username }}">Threads</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+    <a href="https://github.com/sponsors/{{ site.github_username }}">GitHub Sponsors</a>
+  </nav>
+  <nav aria-label="{% if page.lang == 'en' %}Archive{% else %}기록{% endif %}">
+    <a href="{{ '/posts/' | relative_url }}">{% if page.lang == 'en' %}Blog{% else %}블로그{% endif %}</a>
+    <a href="{{ '/hosungtube/' | relative_url }}" lang="ko">호성튜브</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
 </footer>

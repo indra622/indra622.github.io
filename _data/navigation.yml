@@ -4,15 +4,18 @@
 main:
   # 영문 About 페이지에서도 About 메뉴가 현재 위치로 표시되도록 한다.
   - title: "About"
+    ko: "소개"
     url: "/about"
     match:
       - "/about"
       - "/about-en"
   - title: "Work"
+    ko: "작업"
     url: "/work"
     match:
       - "/work"
   - title: "Teaching"
+    ko: "교육"
     url: "/teaching"
     match:
       - "/teaching"
@@ -20,11 +23,13 @@ main:
   # 다른 연재에 공개 글이 생기면 _data/writing.yml 의 has_public_posts 를 true 로 바꾸고,
   # 필요하면 아래 url 을 바꾸거나 match 에 경로를 추가한다.
   - title: "Writing"
+    ko: "연재"
     url: "/personal-ai-literacy"
     match:
       - "/personal-ai-literacy"
       - "/books-that-left-thoughts"
   - title: "Contact"
+    ko: "연락"
     url: "/contact"
     match:
       - "/contact"

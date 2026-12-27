@@ -1,49 +1,60 @@
 ---
 layout: page
-title: About (English)
+title: Hosung Park
 description: English profile for Hosung Park, covering AI engineering, OpenClaw contributions, speech recognition, and NLP work.
 description_eng: AI Developer specializing in speech recognition and NLP
 lang: en
 alternate_url: /about.html
 alternate_lang: ko
-show_profile_summary_en: true
-background: /img/bg-about.webp
 published: true
+profile: true
+sections:
+  career: Experience
+  education: Education
+  open-source: Open source
+  projects: Projects
+  writing: Writing
 ---
 
 <section class="about-content">
-  <p>AI developer at Samsung Fire &amp; Marine Insurance. Most of my work starts with the people who actually do the job. I sit with them, learn the order they work in and what they check along the way, then rewrite that as requirements and decision criteria a system can follow.</p>
+  <p>I develop AI at Samsung Fire &amp; Marine Insurance. Most of my work starts with the people who actually do the job. I sit with them, learn the order they work in and what they check along the way, then rewrite that as requirements and decision criteria a system can follow.</p>
 
-  <p>I also teach AI inside the company, including Claude Code sessions for the CEO, CFO, and CAIO.</p>
+  <p>I also teach AI inside the company, including Claude Code sessions for the CEO, CFO, and CAIO. I previously gave 15 lectures and consulting sessions for expert-level speech recognition courses.</p>
 
   <p>I created and published <a href="https://github.com/indra622/harness-engineering-workshop" target="_blank" rel="noopener noreferrer">harness engineering workshop materials</a> in HTML and PDF, explaining how agents use tools, delegate work, and verify results.</p>
 
   <p>My recent teaching materials include a <a href="{{ '/vibe-workshop/workshop-v02.html' | relative_url }}">developer workshop</a> and <a href="{{ '/vibe-workshop/handbook-v01.html' | relative_url }}">self-study handbook</a> on setting goals and verifying agent work, plus <a href="{{ '/lectures/rust-ownership-study-v06.html' | relative_url }}">interactive Rust ownership simulations</a>. I also built a <a href="{{ '/studies/model-benchmarks-2026-11-v01/' | relative_url }}">task-based model benchmark explorer</a>, keeping metrics with different units separate.</p>
 
-  <p>Before this I built a real-time interpretation system and RAG-based financial advisory chatbots at the KB Kookmin Bank Financial AI Center.</p>
+  <p>At KB Kookmin Bank, I built a real-time Korean-English interpretation system and RAG-based financial advisory chatbots.</p>
 
-  <p>Ph.D. in computer science from Sogang University, on speech recognition. I proposed a way to combine speech recognition and language models using WFST, and published 14 first-author papers, three of them SCI-indexed.</p>
+  <p>I earned my Ph.D. in computer science at Sogang University, where I studied speech recognition. I proposed a way to combine speech recognition and language models using WFST, and published 14 first-author papers, three of them SCI-indexed. I worked on nine government and industry speech recognition projects during my Ph.D. and four during my master’s program.</p>
+</section>
 
-  <p>I am an <strong>OpenClaw Contributor</strong>. My merged fixes cover <a href="https://github.com/openclaw/openclaw/pull/181592" target="_blank" rel="noopener noreferrer">automatic speech in queued follow-up replies</a>, <a href="https://github.com/openclaw/openclaw/pull/181718" target="_blank" rel="noopener noreferrer">summary recovery after tool execution</a>, and <a href="https://github.com/openclaw/openclaw/pull/193860" target="_blank" rel="noopener noreferrer">indentation and blank lines in iOS shared drafts</a>. I have also contributed to HuggingFace, ESPNet, Kaldi, and SGSpeech, and gave 15 lectures and consulting sessions for expert-level speech recognition courses.</p>
+{% include history.html %}
 
-  <p>Further merged OpenClaw contributions address <a href="https://github.com/openclaw/openclaw/pull/194048" target="_blank" rel="noopener noreferrer">scheduled-job recovery after worker loss</a>, <a href="https://github.com/openclaw/openclaw/pull/194894" target="_blank" rel="noopener noreferrer">capacity-limit diagnostics</a>, <a href="https://github.com/openclaw/openclaw/pull/196305" target="_blank" rel="noopener noreferrer">unnecessary extra replies after silent completion</a>, and <a href="https://github.com/openclaw/openclaw/pull/196367" target="_blank" rel="noopener noreferrer">tables silently disappearing when their caption is missing</a>. I also updated the Gateway tests for <a href="https://github.com/openclaw/openclaw/pull/203961" target="_blank" rel="noopener noreferrer">stopping a chat</a> and <a href="https://github.com/openclaw/openclaw/pull/203904" target="_blank" rel="noopener noreferrer">saving an API key</a> to match the existing request-handling rules. Neither pull request changed runtime behavior.</p>
+<section class="portfolio-section" aria-labelledby="open-source">
+  <h2 id="open-source">Open source</h2>
+  <p>I am an <strong>OpenClaw Contributor</strong>. My merged fixes cover <a href="https://github.com/openclaw/openclaw/pull/181592" target="_blank" rel="noopener noreferrer">automatic speech in queued follow-up replies</a>, <a href="https://github.com/openclaw/openclaw/pull/181718" target="_blank" rel="noopener noreferrer">summary recovery after tool execution</a>, and <a href="https://github.com/openclaw/openclaw/pull/193860" target="_blank" rel="noopener noreferrer">indentation and blank lines in iOS shared drafts</a>. I have also contributed to HuggingFace, ESPNet, Kaldi, and SGSpeech.</p>
+
+  <p>Further merged OpenClaw contributions address <a href="https://github.com/openclaw/openclaw/pull/194048" target="_blank" rel="noopener noreferrer">scheduled-job recovery after worker loss</a>, <a href="https://github.com/openclaw/openclaw/pull/194894" target="_blank" rel="noopener noreferrer">capacity-limit diagnostics</a>, <a href="https://github.com/openclaw/openclaw/pull/196305" target="_blank" rel="noopener noreferrer">unnecessary extra replies after silent completion</a>, and <a href="https://github.com/openclaw/openclaw/pull/196367" target="_blank" rel="noopener noreferrer">tables without headers disappearing</a>. I also updated the Gateway tests for <a href="https://github.com/openclaw/openclaw/pull/203961" target="_blank" rel="noopener noreferrer">stopping a chat</a> and <a href="https://github.com/openclaw/openclaw/pull/203904" target="_blank" rel="noopener noreferrer">saving an API key</a> to match the existing request-handling rules. These test updates did not change runtime behavior.</p>
 
   <p>I also contributed a merged OpenClaw fix to <a href="https://github.com/openclaw/openclaw/pull/225125" target="_blank" rel="noopener noreferrer">keep new browser tabs visible in the Chat side panel</a>. In December 2026, I was selected for <a href="https://github.com/indra622/indra622#highlights" target="_blank" rel="noopener noreferrer">OpenAI Codex for Open Source</a>.</p>
 
   <p>My merged FunASR contributions include <a href="https://github.com/modelscope/FunASR/pull/4086" target="_blank" rel="noopener noreferrer">optional Korean word timestamps in SenseVoice</a> and a fix for <a href="https://github.com/modelscope/FunASR/pull/4172" target="_blank" rel="noopener noreferrer">blank lines in word error rate scoring</a>. I also contributed to <a href="https://github.com/wenet-e2e/WeTextProcessing/pull/414" target="_blank" rel="noopener noreferrer">Korean text normalization in WeTextProcessing</a>, <a href="https://github.com/idiap/coqui-ai-TTS/pull/647" target="_blank" rel="noopener noreferrer">Korean punctuation handling in Coqui TTS</a>, <a href="https://github.com/espnet/espnet/pull/7220" target="_blank" rel="noopener noreferrer">language identification scoring in ESPnet</a>, and <a href="https://github.com/k2-fsa/sherpa/pull/881" target="_blank" rel="noopener noreferrer">Korean model guidance in sherpa</a>.</p>
 
   <p>For Docling, I checked the source code and <a href="https://github.com/docling-project/docling/pull/5212" target="_blank" rel="noopener noreferrer">clarified the documentation</a> on page backend lifetime and retaining page images.</p>
+</section>
 
+<section class="portfolio-section" aria-labelledby="projects">
+  <h2 id="projects">Projects</h2>
   <p>I am developing <a href="https://github.com/indra622/local-second-brain" target="_blank" rel="noopener noreferrer">Local Second Brain</a>, an alpha-stage local tool that preserves source material, provenance, and revision history so agents can reuse knowledge in new conversations.</p>
 
   <p>I published <a href="{{ '/labs/agent-routing-v04/' | relative_url }}">agent-routing experiments</a> using shared code-editing and browser tasks. A separate scheduled-system design task includes SQL counterexamples. The results document what was checked and its limits, rather than a general model ranking.</p>
-
-  <p>I write a Korean series called <span lang="ko">직접 쓰는 AI교양</span> on <a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X</a>.</p>
-
-  <p>The rest of the site is in Korean: <a href="{{ '/work' | relative_url }}" hreflang="ko">Work</a>, <a href="{{ '/teaching' | relative_url }}" hreflang="ko">Teaching</a>, and <a href="{{ '/personal-ai-literacy' | relative_url }}" hreflang="ko">Writing</a>.</p>
 </section>
 
-<hr>
-<p class="cv-note">
-  <a href="{{ site.data.site.external.cv_url_en | relative_url }}" target="_blank" rel="noopener noreferrer" class="cv-link">CV (PDF)</a>
-</p>
+<section class="portfolio-section" aria-labelledby="writing">
+  <h2 id="writing">Writing</h2>
+  <p>I read AI papers and technical reports without AI assistance and write about them in my own words. I publish the Korean series <span lang="ko">직접 쓰는 AI교양</span> on <a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X</a>.</p>
+
+  <p>The rest of the site is in Korean. See <a href="{{ '/work' | relative_url }}" hreflang="ko">Work</a>, <a href="{{ '/teaching' | relative_url }}" hreflang="ko">Teaching</a>, and <a href="{{ '/personal-ai-literacy' | relative_url }}" hreflang="ko">Writing</a>.</p>
+</section>

@@ -3,78 +3,59 @@ layout: default
 published: true
 ---
 
-<!-- Page Header -->
-{% if page.background %}
-<header class="masthead masthead--with-bg" style="--masthead-bg: url('{{ page.background | prepend: site.baseurl | replace: '//', '/' }}'); background-image: var(--masthead-bg)">
-  {% else %}
-  <header class="masthead">
-    {% endif %}
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-md-10 mx-auto">
-          <div class="post-heading">
-            <h1>{{ page.title }}</h1>
-            {% if page.subtitle %}
-            <h2 class="subheading">{{ page.subtitle }}</h2>
-            {% endif %}
-            <span class="meta">Posted by
-              <span>{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</span>
-              on {{ page.date | date: '%B %d, %Y' }} &middot; {% include read_time.html
-              content=page.content %}
-            </span>
-          </div>
-        </div>
-      </div>
+{% comment %}본문 첫 제목이 글 제목과 같으면 원래 앵커를 h1에 둔다.{% endcomment %}
+{% assign body = content | strip %}
+{% assign first = body | split: '</h2>' | first %}
+{% assign heading = first | strip_html %}
+{% if first contains '<h2 id="' and heading == page.title %}
+  {% assign title_anchor = first | split: '"' | slice: 1 | first %}
+  {% assign duplicate = first | append: '</h2>' %}
+  {% assign body = body | remove_first: duplicate %}
+{% endif %}
+
+<article class="post wrap">
+  <header>
+    <a class="back" href="{{ '/posts/' | relative_url }}">블로그</a>
+    <h1{% if title_anchor %} id="{{ title_anchor | escape }}"{% endif %}>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
+    <div class="post-meta">
+      {{ page.author | default: site.author }}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+      {% include read_time.html content=page.content %}
     </div>
   </header>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <!-- MathJax 3 Configuration -->
-        <script>
-        MathJax = {
-          tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']]
-          },
-          svg: {
-            fontCache: 'global'
-          }
-        };
-        </script>
-        <script type="text/javascript" id="MathJax-script" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-        </script>
-        
-        {{ content }}
-
-        <hr>
-		
-        {% if page.comments %}
-		<script src="https://utteranc.es/client.js"
-        	repo="{{ site.data.site.utterances.repo }}"
-        	issue-term="{{ site.data.site.utterances.issue_term }}"
-        	theme="{{ site.data.site.utterances.theme }}"
-        	crossorigin="anonymous"
-        	async>
-		</script>
-        {% endif %}
-
-        <div class="clearfix">
-
-          {% if page.previous.url %}
-          <a class="btn btn-primary float-start" href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline">
-              Post</span></a>
-          {% endif %}
-          {% if page.next.url %}
-          <a class="btn btn-primary float-end" href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ page.next.title }}">Next<span class="d-none d-md-inline">
-              Post</span> &rarr;</a>
-          {% endif %}
-
-        </div>
-		
-      </div>
-    </div>
+  <div class="prose post-body">
+    {% unless body contains '<h2' %}
+      {% assign body = body | replace: '<h3 ', '<h2 ' | replace: '</h3>', '</h2>' %}
+    {% endunless %}
+    {{ body }}
   </div>
+
+  <nav class="pager" aria-label="다른 글">
+    {% if page.previous.url %}
+      <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title }}</a>
+    {% endif %}
+    {% if page.next.url %}
+      <a href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title }}</a>
+    {% endif %}
+  </nav>
+
+  {% if page.comments %}
+    <details class="comments">
+      <summary>GitHub 댓글</summary>
+      <a href="https://github.com/{{ site.data.site.utterances.repo }}/issues">댓글 저장소</a>
+      <template>
+        <script src="https://utteranc.es/client.js" repo="{{ site.data.site.utterances.repo }}"
+                issue-term="{{ site.data.site.utterances.issue_term }}" theme="{{ site.data.site.utterances.theme }}"
+                crossorigin="anonymous" async></script>
+      </template>
+    </details>
+  {% endif %}
+</article>
+
+{% if page.math or content contains '\[' or content contains '\(' or content contains '$$' %}
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}

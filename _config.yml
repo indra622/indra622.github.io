@@ -11,7 +11,7 @@ twitter_username:   Kresnik_00
 github_username:    indra622
 threads_username:   kresnik00
 huggingface_username: kresnik
-linkedin_username:  indra622
+linkedin_username:  parkhosung
 
 # Add your google-analytics ID here to activate google analytics
 google_analytics:   G-8C8KDEDWBR # out your google-analytics code
@@ -22,8 +22,9 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /img/bg-index.jpg
+      image: /og/hosung.png
 exclude:
+  - DESIGN.md
   - PORTFOLIO_CONTENT_TODO.md
   - test
   - bin

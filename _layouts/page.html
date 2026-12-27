@@ -2,77 +2,35 @@
 layout: default
 ---
 
-<!-- Page Header -->
-{% if page.background %}
-<header class="masthead masthead--with-bg{% if page.compact_header %} masthead--compact{% endif %}" style="--masthead-bg: url('{{ page.background | prepend: site.baseurl | replace: '//', '/' }}'); background-image: var(--masthead-bg)">
-  {% else %}
-  <header class="masthead{% if page.compact_header %} masthead--compact{% endif %}">
+<div class="wrap spread">
+  <header class="margin">
+    <h1{% if page.title.size > 14 %} class="long-title"{% endif %}>{{ page.title | escape }}</h1>
+    {% if page.profile %}
+      <img class="profile" src="{{ '/img/hosung.webp' | relative_url }}" width="960" height="960" alt="">
+    {% else %}
+      {% include trace.html %}
     {% endif %}
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-md-10 mx-auto">
-          <div class="page-heading">
-            <h1>{{ page.title }}</h1>
-            {% comment %}
-              page.description 는 검색엔진용 메타 문구라 화면에는 쓰지 않는다.
-              머리말에 문장을 띄우고 싶으면 front matter 에 subheading 을 따로 적는다.
-            {% endcomment %}
-            {% if page.subheading %}
-            <span class="subheading">{{ page.subheading }}</span>
-            {% endif %}
-            {% if page.show_profile_summary_ko %}
-            <div class="container_my">
-                <div class="block_my">
-                    <h2 class="block_my-title">{{ site.data.career.ko.title }}</h2>
-                    <ul>
-                        {% for item in site.data.career.ko.items %}
-                        <li>{{ item.year }} {{ item.position }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <div class="block_my">
-                    <h2 class="block_my-title">{{ site.data.education.ko.title }}</h2>
-                    <ul>
-                        {% for item in site.data.education.ko.items %}
-                        <li>{{ item.year }} {{ item.degree }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-            {% endif %}
-            {% if page.show_profile_summary_en %}
-            <div class="container_my">
-                <div class="block_my">
-                    <h2 class="block_my-title">{{ site.data.career.en.title }}</h2>
-                    <ul>
-                        {% for item in site.data.career.en.items %}
-                        <li>{{ item.year }} {{ item.position }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <div class="block_my">
-                    <h2 class="block_my-title">{{ site.data.education.en.title }}</h2>
-                    <ul>
-                        {% for item in site.data.education.en.items %}
-                        <li>{{ item.year }} {{ item.degree }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            </div>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    </div>
+    {% if page.sections %}
+      <nav aria-label="{% if page.lang == 'en' %}On this page{% else %}이 페이지에서{% endif %}">
+        {% if page.work_index %}
+          {% for item in site.data.work.items %}
+            <a href="#{{ item.id }}">{{ item.title }}</a>
+          {% endfor %}
+        {% endif %}
+        {% for section in page.sections %}
+          <a href="#{{ section[0] }}">{{ section[1] }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if page.profile %}
+      {% if page.lang == 'en' %}
+        <a class="cv-link" href="{{ site.data.site.external.cv_url_en | relative_url }}">CV (PDF)</a>
+      {% else %}
+        <a class="cv-link" href="{{ site.data.site.external.cv_url | relative_url }}">이력서 (PDF)</a>
+      {% endif %}
+    {% endif %}
   </header>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-
-        {{ content }}
-
-      </div>
-    </div>
+  <div class="prose">
+    {{ content }}
   </div>
+</div>

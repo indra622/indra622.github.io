@@ -1,50 +1,41 @@
-<!-- Navigation -->
-{% assign current_url = page.url | remove: 'index.html' %}
+{% assign current_url = page.url | remove: 'index.html' | remove: '.html' %}
 {% if page.lang == 'en' %}
   {% assign lang_switch = site.data.navigation.language.ko %}
 {% else %}
   {% assign lang_switch = site.data.navigation.language.en %}
 {% endif %}
 
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-  <div class="container">
-    <a class="navbar-brand" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
-    <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" lang="en">
-      Menu
-      <i class="fas fa-bars" aria-hidden="true"></i>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarResponsive">
-      <ul class="navbar-nav ms-auto" lang="en">
-        {% for item in site.data.navigation.main %}
-          {% assign item_url = item.url %}
-          {% if page.lang == 'en' and item.url == site.data.navigation.language.ko.url %}
-            {% assign item_url = site.data.navigation.language.en.url %}
-          {% endif %}
-          {% assign is_active = false %}
-          {% for path in item.match %}
-            {% assign path_html = path | append: '.html' %}
-            {% assign path_slash = path | append: '/' %}
-            {% if current_url == path or current_url == path_html or current_url == path_slash %}
-              {% assign is_active = true %}
-            {% endif %}
-          {% endfor %}
-        <li class="nav-item">
-          <a class="nav-link{% if is_active %} active{% endif %}" href="{{ item_url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
-        </li>
-        {% endfor %}
-        <li class="nav-item nav-item--lang">
-          <a class="nav-link lang-toggle" href="{{ lang_switch.url | relative_url }}" lang="{{ lang_switch.lang }}" hreflang="{{ lang_switch.lang }}" aria-label="{% if lang_switch.lang == 'en' %}English profile{% else %}한국어 소개{% endif %}">
-            <i class="fas fa-globe" aria-hidden="true"></i>
-            <span>{{ lang_switch.label }}</span>
+<header class="site-header wrap">
+  <a class="identity" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+    <svg width="64" height="32" viewBox="0 0 72 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <path d="M3 6v19h14V6M3 15h14m7-5h21M30 4h9m19 3Q57 18 48 25M58 7q1 11 11 18"/>
+      <circle cx="34.5" cy="21" r="6.5"/>
+    </svg>
+    <strong lang="ko">박호성</strong>
+    <span lang="en">Hosung Park</span>
+  </a>
+  <nav id="mainNav" aria-label="{% if page.lang == 'en' %}Main{% else %}주요 메뉴{% endif %}">
+    <ul id="navbarResponsive">
+      {% for item in site.data.navigation.main %}
+        {% assign dest = item.url %}
+        {% if page.lang == 'en' and item.url == '/about' %}
+          {% assign dest = site.data.navigation.language.en.url %}
+        {% endif %}
+        <li>
+          <a href="{{ dest | relative_url }}"{% if current_url == dest %} aria-current="page"{% elsif item.match contains current_url %} aria-current="location"{% endif %}>
+            {% if page.lang == 'en' %}{{ item.title }}{% else %}{{ item.ko }}{% endif %}
           </a>
         </li>
-        <li class="nav-item">
-          <button class="theme-toggle nav-link" id="themeToggle" aria-label="Dark mode">
-            <i class="fas fa-moon" aria-hidden="true"></i>
-            <i class="fas fa-sun" aria-hidden="true"></i>
-          </button>
-        </li>
-      </ul>
-    </div>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="utilities">
+    <a class="lang-toggle" href="{{ lang_switch.url | relative_url }}" lang="{{ lang_switch.lang }}" hreflang="{{ lang_switch.lang }}"
+       aria-label="{% if lang_switch.lang == 'en' %}English profile{% else %}한국어 소개{% endif %}">{{ lang_switch.label }}</a>
+    <button type="button" id="themeToggle" hidden aria-label="{% if page.lang == 'en' %}Dark mode{% else %}어두운 화면{% endif %}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>
+      </svg>
+    </button>
   </div>
-</nav>
+</header>

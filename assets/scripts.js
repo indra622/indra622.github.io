@@ -1,130 +1,49 @@
-// Bootstrap 5 Tooltip initialization
-document.addEventListener('DOMContentLoaded', function() {
-  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-  tooltipTriggerList.map(function(tooltipTriggerEl) {
-    return new bootstrap.Tooltip(tooltipTriggerEl);
-  });
-});
-
-// Navbar Scroll Effect - Simple and smooth
-(function() {
-  const mainNav = document.getElementById('mainNav');
-  if (!mainNav) return;
-
-  const menu = document.getElementById('navbarResponsive');
-  const toggler = mainNav.querySelector('.navbar-toggler');
-  function closeMenu() {
-    if (menu.classList.contains('show')) {
-      bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
-    }
-  }
-
-  mainNav.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape' && menu.classList.contains('show')) {
-      closeMenu();
-      toggler.focus();
-    }
-  });
-  mainNav.addEventListener('focusout', function(event) {
-    if (event.relatedTarget && !mainNav.contains(event.relatedTarget)) closeMenu();
-  });
-
-  let ticking = false;
-
-  function updateNavbar() {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-    if (scrollTop > 100) {
-      mainNav.classList.add('is-fixed');
-      mainNav.classList.add('is-visible');
-    } else {
-      mainNav.classList.remove('is-fixed');
-      mainNav.classList.remove('is-visible');
-    }
-
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', function() {
-    if (!ticking) {
-      window.requestAnimationFrame(updateNavbar);
-      ticking = true;
-    }
-  });
-
-  // Initial check
-  updateNavbar();
-})();
-
-// Dark Mode Toggle
-// 초기 테마는 _includes/head.html 의 window.siteTheme 가 첫 페인트 전에 정한다.
-(function() {
+(function () {
   const theme = window.siteTheme;
-  if (!theme) return;
+  const toggle = document.getElementById('themeToggle');
+  if (theme && toggle) {
+    function apply(value) {
+      theme.apply(value);
+      toggle.setAttribute('aria-pressed', value === 'dark');
+    }
 
-  const toggleBtn = document.getElementById('themeToggle');
-  if (!toggleBtn) return;
+    apply(theme.saved() || theme.system());
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(value);
+      theme.save(value);
+    });
 
-  function updatePressed() {
-    toggleBtn.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark');
+    if (theme.media && theme.media.addEventListener) {
+      theme.media.addEventListener('change', function () {
+        if (!theme.saved()) apply(theme.system());
+      });
+    }
   }
 
-  // Toggle between dark and light; only an explicit choice is saved
-  function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    theme.apply(newTheme);
-    theme.save(newTheme);
-    updatePressed();
+  const word = document.getElementById('negation');
+  if (word) {
+    const result = document.getElementById('interpretation');
+    word.disabled = false;
+    result.textContent = '‘안’을 눌러 한 글자를 빼 보세요.';
+    word.addEventListener('click', function () {
+      const negative = word.getAttribute('aria-pressed') === 'false';
+      word.setAttribute('aria-pressed', negative);
+      word.textContent = negative ? '안' : '+';
+      result.textContent = negative
+        ? '나 밥 안 먹을래. ‘안’을 누르면 빠진다.'
+        : '나 밥 먹을래. 빈칸을 누르면 ‘안’이 들어간다.';
+    });
   }
 
-  updatePressed();
-  toggleBtn.addEventListener('click', toggleTheme);
-
-  // Follow system theme changes until the user picks one
-  if (theme.media && theme.media.addEventListener) {
-    theme.media.addEventListener('change', function() {
-      if (!theme.saved()) {
-        theme.apply(theme.system());
-        updatePressed();
+  const comments = document.querySelector('.comments');
+  if (comments) {
+    comments.addEventListener('toggle', function () {
+      const template = comments.querySelector('template');
+      if (comments.open && template) {
+        template.replaceWith(document.importNode(template.content, true));
       }
     });
   }
-})();
-
-// Scroll Reveal Animation using Intersection Observer
-(function() {
-  // Check for reduced motion preference
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
-
-  document.addEventListener('DOMContentLoaded', function() {
-    // Add animation classes to elements
-    const postPreviews = document.querySelectorAll('.post-preview');
-    postPreviews.forEach((el, index) => {
-      el.classList.add('animate-on-scroll', 'fade-in-up');
-      el.style.animationDelay = (index * 0.1) + 's';
-    });
-
-    // Create intersection observer
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px 0px -50px 0px',
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animated');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    // Observe all animate-on-scroll elements
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-      observer.observe(el);
-    });
-  });
 })();

@@ -1,33 +1,47 @@
 ---
 layout: page
-title: About
+title: 박호성
 description: Profile of Hosung Park, covering AI engineering, OpenClaw contributions, career, and teaching experience.
 lang: ko
 alternate_url: /about-en.html
 alternate_lang: en
-show_profile_summary_ko: true
-background: '/img/bg-about.webp'
+profile: true
+sections:
+  career: 경력
+  education: 학력
+  open-source: 오픈소스
+  projects: 개인 프로젝트
+  about-teaching-title: 교육
+  about-writing-title: 연재
 ---
 
 <section class="about-content">
-  <p>삼성화재 AI개발파트에서 AI 개발을 한다. 실제 서비스에서 돌아가는 시스템을 만들어 왔고, 음성인식과 자연어처리를 제품 문제에 붙이는 일을 해왔다. 요즘은 그 일을 하는 사람에게 직접 듣고, 들은 방식을 시스템이 따를 수 있는 기준으로 옮기는 작업의 비중이 크다.</p>
+  <p>삼성화재 AI개발파트에서 AI를 개발한다. 음성인식과 자연어처리를 실제 서비스에 적용해 왔다.</p>
 
-  <p>일하는 순서는 대체로 같다. 기획 문서를 읽기 전에 업무를 처리하는 사람의 순서와 판단 근거를 확인한다. 들은 내용을 그대로 두지 않고 시스템이 따를 수 있는 요구사항 문장으로 다시 쓴다. 그리고 맡길 수 있는 부분과 사람이 결정해야 하는 부분을 나눠 두고 시작한다.</p>
+  <p>요즘은 그 일을 하는 사람에게 직접 듣는 데 시간을 많이 쓴다. 기획 문서를 읽기 전에 어떤 순서로 일하고 무엇을 보고 판단하는지 묻는다. 들은 내용을 시스템이 따를 수 있는 요구사항으로 다시 쓴다. 이때 AI에 맡길 일과 사람이 결정할 일을 나눈다.</p>
 
-  <p>이전에는 KB국민은행 금융AI센터에서 오픈소스 기반 실시간 통역 시스템과 RAG 기반 금융상담 챗봇(수신, 개인여신, 기업여신, 퇴직연금)을 만들었다.</p>
+  <p>이전에는 KB국민은행 금융AI센터와 금융AI2센터에서 오픈소스 기반 실시간 한영 통역 시스템과 RAG 기반 금융상담 챗봇(수신, 개인여신, 기업여신, 퇴직연금)을 만들었다.</p>
 
-  <p>서강대학교에서 음성인식으로 박사학위를 받았다. WFST로 음성인식과 언어모델을 결합하는 방법을 제안했고, 재학 중 1저자 논문 14편(SCI급 3편)을 발표했다. 음성인식 프로젝트는 12개를 했다.</p>
+  <p>서강대학교에서 음성인식으로 박사학위를 받았다. WFST로 음성인식과 언어모델을 결합하는 방법을 제안했고, 재학 중 1저자 논문 14편(SCI급 3편)을 발표했다. 음성인식 관련 국가 연구과제와 산학 연구과제는 박사과정에서 9개, 석사과정에서 4개를 수행했다.</p>
+</section>
 
+{% include history.html %}
+
+<section class="portfolio-section" aria-labelledby="open-source">
+  <h2 id="open-source">오픈소스</h2>
   <p><strong>OpenClaw Contributor</strong>로 참여하고 있다. <a href="https://github.com/openclaw/openclaw/pull/181592" target="_blank" rel="noopener noreferrer">대기열 후속 답변의 자동 음성</a>, <a href="https://github.com/openclaw/openclaw/pull/181718" target="_blank" rel="noopener noreferrer">도구 실행 후 요약 복구</a>, <a href="https://github.com/openclaw/openclaw/pull/193860" target="_blank" rel="noopener noreferrer">iOS 공유 초안의 들여쓰기와 빈 줄 보존</a> 문제를 수정해 병합했다. HuggingFace, ESPNet, Kaldi, SGSpeech에도 기여했다.</p>
 
-  <p>이후 <a href="https://github.com/openclaw/openclaw/pull/194048" target="_blank" rel="noopener noreferrer">워커 종료 뒤 예약 실행 복구</a>, <a href="https://github.com/openclaw/openclaw/pull/194894" target="_blank" rel="noopener noreferrer">자원 한도 초과 안내</a>, <a href="https://github.com/openclaw/openclaw/pull/196305" target="_blank" rel="noopener noreferrer">무응답 완료의 불필요한 추가 답변 방지</a>, <a href="https://github.com/openclaw/openclaw/pull/196367" target="_blank" rel="noopener noreferrer">제목 없는 표가 조용히 누락되는 문제 방지</a>에 대한 기여도 병합됐다. 게이트웨이의 <a href="https://github.com/openclaw/openclaw/pull/203961" target="_blank" rel="noopener noreferrer">채팅 중지</a>와 <a href="https://github.com/openclaw/openclaw/pull/203904" target="_blank" rel="noopener noreferrer">API 키 저장</a> 테스트를 기존 요청 처리 규칙에 맞게 고쳤다. 두 PR은 실행 코드를 바꾸지 않았다.</p>
+  <p>이후 <a href="https://github.com/openclaw/openclaw/pull/194048" target="_blank" rel="noopener noreferrer">워커 종료 뒤 예약 실행 복구</a>, <a href="https://github.com/openclaw/openclaw/pull/194894" target="_blank" rel="noopener noreferrer">자원 한도 초과 안내</a>, <a href="https://github.com/openclaw/openclaw/pull/196305" target="_blank" rel="noopener noreferrer">무응답 완료의 불필요한 추가 답변 방지</a>, <a href="https://github.com/openclaw/openclaw/pull/196367" target="_blank" rel="noopener noreferrer">제목 없는 표가 조용히 누락되는 문제 방지</a>에 대한 기여도 병합됐다. 게이트웨이의 <a href="https://github.com/openclaw/openclaw/pull/203961" target="_blank" rel="noopener noreferrer">채팅 중지</a>와 <a href="https://github.com/openclaw/openclaw/pull/203904" target="_blank" rel="noopener noreferrer">API 키 저장</a> 테스트를 기존 요청 처리 규칙에 맞게 고쳤다. 이때 실행 코드는 바꾸지 않았다.</p>
 
   <p>OpenClaw에서는 <a href="https://github.com/openclaw/openclaw/pull/225125" target="_blank" rel="noopener noreferrer">채팅 옆에 연 브라우저 탭이 계속 보이도록</a> 고친 PR도 병합됐다. 2026년 12월 <a href="https://github.com/indra622/indra622#highlights" target="_blank" rel="noopener noreferrer">OpenAI Codex for Open Source</a> 프로그램에 선정됐다.</p>
 
   <p>음성 오픈소스에서는 FunASR에 <a href="https://github.com/modelscope/FunASR/pull/4086" target="_blank" rel="noopener noreferrer">SenseVoice의 한국어 어절 단위 타임스탬프</a>를 추가하고 <a href="https://github.com/modelscope/FunASR/pull/4172" target="_blank" rel="noopener noreferrer">단어 오류율 계산의 빈 줄 처리</a>를 고쳤다. <a href="https://github.com/wenet-e2e/WeTextProcessing/pull/414" target="_blank" rel="noopener noreferrer">WeTextProcessing의 한국어 표기</a>, <a href="https://github.com/idiap/coqui-ai-TTS/pull/647" target="_blank" rel="noopener noreferrer">Coqui TTS의 한국어 문장부호 처리</a>, <a href="https://github.com/espnet/espnet/pull/7220" target="_blank" rel="noopener noreferrer">ESPnet의 언어 식별 평가</a>, <a href="https://github.com/k2-fsa/sherpa/pull/881" target="_blank" rel="noopener noreferrer">sherpa의 한국어 모델 안내</a>에도 기여했다.</p>
 
   <p>Docling에서는 문서 변환 중 백엔드의 수명과 이미지 보존 방법을 소스와 대조해 <a href="https://github.com/docling-project/docling/pull/5212" target="_blank" rel="noopener noreferrer">문서를 보강했다.</a></p>
+</section>
 
+<section class="portfolio-section" aria-labelledby="projects">
+  <h2 id="projects">개인 프로젝트</h2>
   <p>개인 프로젝트로 <a href="https://github.com/indra622/local-second-brain" target="_blank" rel="noopener noreferrer">Local Second Brain</a>을 개발하고 있다. 원문과 출처, 수정 이력을 로컬에 보존하고, 에이전트가 새 대화에서도 지식을 다시 쓰도록 만든 알파 버전 도구다.</p>
   <p><a href="{{ '/labs/agent-routing-v04/' | relative_url }}">에이전트 작업 배정 비교 실험</a>에서는 코드 수정과 웹 조작을 같은 과제로 비교했다. 별도 예약 시스템 설계 과제에서는 SQL 반례를 확인하고, 결과를 일반적인 모델 순위로 해석하지 않도록 검증 범위와 한계를 함께 공개했다.</p>
 </section>
@@ -42,10 +56,5 @@ background: '/img/bg-about.webp'
 
 <section class="portfolio-section" aria-labelledby="about-writing-title">
   <h2 id="about-writing-title">연재</h2>
-  <p><a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X</a>에 '직접 쓰는 AI교양'을 연재하고 있다. AI 논문과 테크리포트를 AI 도움 없이 직접 읽고 내 언어로 정리하는 기록이다. <a href="{{ '/personal-ai-literacy' | relative_url }}">여기</a>에 대표적인 글을 모아 두었다.</p>
+  <p><a href="https://x.com/Kresnik_00" target="_blank" rel="noopener noreferrer">X</a>에 '직접 쓰는 AI교양'을 연재하고 있다. AI 논문과 테크리포트를 AI 도움 없이 직접 읽고 내 언어로 정리하는 기록이다. <a href="{{ '/personal-ai-literacy' | relative_url }}">직접 쓰는 AI교양</a>에 대표적인 글을 모아 두었다.</p>
 </section>
-
-<hr>
-<p class="cv-note">
-  <a href="{{ site.data.site.external.cv_url | relative_url }}" target="_blank" rel="noopener noreferrer" class="cv-link">이력서 (PDF)</a>
-</p>

@@ -5,7 +5,7 @@
 
   {% comment %}
     테마는 첫 페인트 전에 정한다. 저장값은 사용자가 토글을 눌렀을 때만 생기고,
-    없거나 잘못된 값이면 OS 설정을 따른다. 토글·OS 변경 처리는 assets/scripts.js 가 이 객체를 쓴다.
+    없거나 잘못된 값이면 OS 설정을 따른다. 토글과 OS 변경 처리는 assets/scripts.js 가 이 객체를 쓴다.
   {% endcomment %}
   <script>
     (function () {
@@ -36,7 +36,8 @@
     {% comment %}
       홈처럼 page.title 이 site.title 에 이미 들어 있으면 이름이 두 번 나오지 않게 site.title 만 쓴다.
     {% endcomment %}
-    {% if page.title and site.title contains page.title %}{{ site.title | escape }}
+    {% if page.profile %}{% if page.lang == 'en' %}About | Hosung Park{% else %}소개 | 박호성{% endif %}
+    {% elsif page.title and site.title contains page.title %}{{ site.title | escape }}
     {% elsif page.title %}{{ page.title | escape }} - {{ site.title | escape }}
     {% else %}{{ site.title | escape }}{% endif %}
   </title>
@@ -44,29 +45,11 @@
   {% seo title=false %}
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 
-  <!-- Pretendard Font - Modern Korean/Latin Font -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-subset.min.css" />
-
-  <link href='https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap' rel='stylesheet'>
-
-  <link rel="stylesheet" href="{{"/assets/vendor/bootstrap/css/bootstrap.min.css" | relative_url }}">
-
-  <link rel="stylesheet" href="{{"/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css" | relative_url }}">
-
-  {% if page.layout == 'post' or content contains '<code' %}
-  <link href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap' rel='stylesheet'>
-  <link rel="stylesheet" href="{{"/assets/css/syntax.css" | relative_url }}">
-  {% endif %}
-  <link rel="stylesheet" href="{{"/assets/main.css" | relative_url }}">
-  {% if page.background == '/img/bg-index.webp' %}
-  <link rel="preload" as="image" href="{{ page.background | relative_url }}" fetchpriority="low">
-  {% endif %}
+  <link rel="preload" href="{{ '/assets/fonts/Pretendard-ExtraBold.subset.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   {% if page.alternate_url %}
   <link rel="alternate" hreflang="{{ page.lang | default: 'ko' }}" href="{{ page.url | replace:'index.html','' | absolute_url }}">
   <link rel="alternate" hreflang="{{ page.alternate_lang }}" href="{{ page.alternate_url | absolute_url }}">
   {% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
-
-
-
 </head>

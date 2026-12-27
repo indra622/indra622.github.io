@@ -1,10 +1,14 @@
 ---
 layout: page
-title: Teaching
+title: 교육
 description: Internal AI teaching by Hosung Park, including Claude Code sessions for executives and speech recognition courses.
 lang: ko
-background: '/img/bg-about.webp'
-compact_header: true
+sections:
+  teaching-sample-title: 강의안 샘플
+  workshop-notes-title: 워크숍 학습 노트
+  teaching-latest-title: 최근 만든 자료
+  teaching-topics-title: 교육과 자료 제작
+  teaching-writing-title: 연재
 ---
 
 <section class="about-content">
@@ -18,15 +22,23 @@ compact_header: true
 <section class="portfolio-section" aria-labelledby="teaching-sample-title">
   <h2 id="teaching-sample-title">강의안 샘플</h2>
   <p>하네스 엔지니어링 워크숍 강의안의 최신 공개본이다. 에이전트의 도구 사용, 작업 위임과 검증을 사례로 설명한다. 웹에서 슬라이드를 넘기며 볼 수 있다.</p>
+  <a class="slide-cover" href="{{ '/lectures/harness-engineering-workshop-v25.html' | relative_url }}">
+    <img src="{{ '/img/harness-v25.png' | relative_url }}" width="1040" height="585" alt="하네스 엔지니어링 워크숍 강의안 열기">
+  </a>
   <p class="work-meta">v25, 47장, 2026년 10월 공개</p>
   <p><a href="{{ '/lectures/harness-engineering-workshop-v25.html' | relative_url }}" target="_blank" rel="noopener">강의안 샘플 보기</a> / <a href="https://github.com/indra622/harness-engineering-workshop" target="_blank" rel="noopener noreferrer">GitHub 원본</a></p>
+  <ul class="slide-index">
+    <li><a href="{{ '/lectures/harness-engineering-workshop-v25.html' | relative_url }}#s2">2장　AI교양 글 한 편, 처음부터 끝까지</a></li>
+    <li><a href="{{ '/lectures/harness-engineering-workshop-v25.html' | relative_url }}#s8">8장　하네스</a></li>
+    <li><a href="{{ '/lectures/harness-engineering-workshop-v25.html' | relative_url }}#s47">47장　만들어 보고도, 남아 있는 질문</a></li>
+  </ul>
 </section>
 
 <section class="portfolio-section" aria-labelledby="workshop-notes-title">
-  <h2 id="workshop-notes-title">워크샵 학습 노트</h2>
+  <h2 id="workshop-notes-title">워크숍 학습 노트</h2>
   <p>AWS FSI Claude Code Deep Dive Workshop의 공개 자료를 바탕으로 정리한 인터랙티브 학습 보고서다. 이틀의 전체 흐름과 6개 챕터, 캡스톤 2개를 요약과 상세로 읽고 검색할 수 있다. 원문 강의자료와 실습 안내도 함께 연결했다.</p>
   <p class="work-meta">v01, 2026년 11월 16일 공개 자료 기준</p>
-  <p><a href="{{ '/lectures/claude-code-workshop/' | relative_url }}">워크샵 학습 보고서 보기</a> / <a href="https://www.atomai.click/claude-code-workshop/" target="_blank" rel="noopener noreferrer">원문 실습 포털</a></p>
+  <p><a href="{{ '/lectures/claude-code-workshop/' | relative_url }}">워크숍 학습 보고서 보기</a> / <a href="https://www.atomai.click/claude-code-workshop/" target="_blank" rel="noopener noreferrer">원문 실습 포털</a></p>
 </section>
 
 <section class="portfolio-section" aria-labelledby="teaching-latest-title">
@@ -46,7 +58,7 @@ compact_header: true
     <li>CEO, CFO, CAIO 대상 Claude Code 사용 교육. 직접 실행해 보면서 어디까지 맡길 수 있는지 확인하는 방식으로 진행했다.</li>
     <li>사내 구성원 대상 AI 교육. 업무에 바로 이어지는 예시를 중심으로 다룬다.</li>
     <li>음성인식 전문가 과정 강의와 자문 15회.</li>
-    <li>Physical AI 강의자료 제작. 로봇 지능의 소프트웨어 스택과 월드 모델·시뮬레이션의 역할을 정리했다.</li>
+    <li>Physical AI 강의자료 제작. 로봇 지능의 소프트웨어 스택과 월드 모델과 시뮬레이션의 역할을 정리했다.</li>
     <li>하네스 엔지니어링 워크숍 자료 제작. 에이전트의 도구 사용과 작업 위임, 검증 과정을 사례로 설명하고 <a href="https://github.com/indra622/harness-engineering-workshop" target="_blank" rel="noopener noreferrer">HTML과 PDF로 공개했다.</a></li>
   </ul>
 </section>

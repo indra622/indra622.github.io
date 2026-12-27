@@ -1,20 +1,22 @@
 ---
 layout: page
-title: Contact
+title: 연락
 description: Contact links for Hosung Park, including email and public social profiles.
 lang: ko
-background: '/img/bg-contact.webp'
 ---
 
 <section class="about-content">
-  <p>이메일이 가장 확실하다. <a href="mailto:indra622@gmail.com">indra622@gmail.com</a></p>
-
-  <p>다른 곳에도 있다.</p>
+  <p>이메일이 가장 확실하다.</p>
+  <a class="address" href="mailto:{{ site.email }}">{{ site.email }}</a>
 </section>
 
-<ul class="plain-list contact-links">
-  <li><a href="https://github.com/indra622" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-  <li><a href="https://www.linkedin.com/in/indra622" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-  <li><a href="https://www.threads.net/@kresnik00" target="_blank" rel="noopener noreferrer">Threads</a> &mdash; 직접 쓰는 AI교양을 여기에 쓴다</li>
-  <li><a href="https://huggingface.co/kresnik" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
-</ul>
+<section class="portfolio-section" aria-labelledby="profiles">
+  <h2 id="profiles">다른 연락처</h2>
+  <ul class="contact-links">
+    <li><a href="https://github.com/{{ site.github_username }}">GitHub</a> indra622</li>
+    <li><a href="https://huggingface.co/{{ site.huggingface_username }}">Hugging Face</a> kresnik</li>
+    <li><a href="https://x.com/{{ site.twitter_username }}">X</a> 직접 쓰는 AI교양 연재</li>
+    <li><a href="https://www.threads.net/@{{ site.threads_username }}">Threads</a> @kresnik00</li>
+    <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a> <span>parkhosung <a href="https://www.linkedin.com/in/indra622">기존 주소</a></span></li>
+  </ul>
+</section>

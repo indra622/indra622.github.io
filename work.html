@@ -1,10 +1,12 @@
 ---
 layout: page
-title: Work
+title: 작업
 description: Selected work by Hosung Park, including a CEO agent, sales process improvement, and VoxDelta.
 lang: ko
-background: '/img/bg-index.webp'
-compact_header: true
+work_index: true
+sections:
+  work-projects-title: 연구와 개인 프로젝트
+  work-background-title: 그 전에 한 일
 ---
 
 <section class="about-content">
@@ -12,13 +14,12 @@ compact_header: true
 </section>
 
 <section class="portfolio-section" aria-label="작업 목록">
-  <div class="work-list">
-    {% for item in site.data.work.items %}
+  {% for item in site.data.work.items %}
     <article class="work-item{% if item.status == 'draft' %} work-item--draft{% endif %}" id="{{ item.id }}">
       <h2>{{ item.title }}</h2>
       {% if item.meta %}<div class="work-meta">{{ item.meta }}</div>{% endif %}
       {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-      {% if item.details and item.details.size > 0 %}
+      {% if item.status == "published" and item.details and item.details.size > 0 %}
       <ul>
         {% for detail in item.details %}
         <li>{{ detail }}</li>
@@ -27,20 +28,23 @@ compact_header: true
       {% endif %}
       {% if item.note %}<p class="work-note">{{ item.note }}</p>{% endif %}
     </article>
-    {% endfor %}
-  </div>
+  {% endfor %}
 </section>
 
 <section class="portfolio-section" aria-labelledby="work-projects-title">
-  <h2 id="work-projects-title">연구·개인 프로젝트</h2>
+  <h2 id="work-projects-title">연구와 개인 프로젝트</h2>
   <ul class="project-list">
     {% for project in site.data.work.projects %}
-    <li id="{{ project.id }}"><strong>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</strong> — {{ project.summary }}</li>
+      <li id="{{ project.id }}">
+        <strong>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</strong>
+        <p>{{ project.summary }}</p>
+      </li>
     {% endfor %}
   </ul>
+  <p>관련 자료로 <a href="{{ '/studies/allstate-ai-v01/' | relative_url }}">올스테이트의 AI</a>도 볼 수 있다.</p>
 </section>
 
 <section class="portfolio-section" aria-labelledby="work-background-title">
   <h2 id="work-background-title">그 전에 한 일</h2>
-  <p>금융 도메인에서 RAG 기반 상담 챗봇과 실시간 통역 시스템을 만들었고, 그 전에는 음성인식으로 박사학위를 받았다. <a href="{{ '/about' | relative_url }}">About</a>에 적어 두었다.</p>
+  <p>금융 도메인에서 RAG 기반 상담 챗봇과 실시간 통역 시스템을 만들었고, 그 전에는 음성인식으로 박사학위를 받았다. <a href="{{ '/about' | relative_url }}">소개</a>에 적어 두었다.</p>
 </section>
