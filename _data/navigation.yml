@@ -28,6 +28,11 @@ main:
     match:
       - "/personal-ai-literacy"
       - "/books-that-left-thoughts"
+  - title: "HosungTube"
+    ko: "호성튜브"
+    url: "/hosungtube/"
+    match:
+      - "/hosungtube/"
   - title: "Contact"
     ko: "연락"
     url: "/contact"

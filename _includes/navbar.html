@@ -22,8 +22,8 @@
           {% assign dest = site.data.navigation.language.en.url %}
         {% endif %}
         <li>
-          <a href="{{ dest | relative_url }}"{% if current_url == dest %} aria-current="page"{% elsif item.match contains current_url %} aria-current="location"{% endif %}>
-            {% if page.lang == 'en' %}{{ item.title }}{% else %}{{ item.ko }}{% endif %}
+          <a href="{{ dest | relative_url }}"{% if item.url == '/hosungtube/' %} class="tube-nav" lang="ko"{% endif %}{% if current_url == dest %} aria-current="page"{% elsif item.match contains current_url %} aria-current="location"{% endif %}>
+            {% if page.lang == 'en' and item.url != '/hosungtube/' %}{{ item.title }}{% else %}{{ item.ko }}{% endif %}
           </a>
         </li>
       {% endfor %}

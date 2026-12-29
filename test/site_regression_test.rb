@@ -50,7 +50,9 @@ class SiteRegressionTest < Minitest::Test
         assert_equal ['summary_large_image'], html.scan(/<meta name="twitter:card" content="([^"]*)"/).flatten, file
         assert_equal 1, html.scan(/<meta property="og:image"/).size, file
         assert_equal 1, html.scan(/<h1\b/).size, file
-        assert_includes html, 'href="#main-content"', file
+        assert_includes html, 'href="#main-content"'
+        assert_includes html, 'href="/hosungtube/" class="tube-nav"'
+        assert_includes html, '호성튜브', file
         assert_includes html, 'id="main-content"', file
         assert_includes html, 'href="https://github.com/sponsors/indra622"', file
         refute_match(/\u00b7|&middot;|&#183;/i, html, file)
@@ -76,6 +78,9 @@ class SiteRegressionTest < Minitest::Test
 
       home = output.join('index.html').read
       work = output.join('work.html').read
+      assert_includes home, 'id="tube-today"'
+      refute_includes home, 'youtube.com/embed'
+      assert output.join('hosungtube/daily.json').file?
       refute_includes home, 'VoxDelta'
       refute_includes home, 'CEO 에이전트'
       %w[ai-advisor sales-management-insight].each { |id| assert_includes home, %(href="/work##{id}") }
@@ -143,10 +148,10 @@ class SiteRegressionTest < Minitest::Test
   def test_main_navigation_matches_approved_information_architecture
     nav = YAML.safe_load(ROOT.join('_data/navigation.yml').read(encoding: 'UTF-8'))
 
-    assert_equal %w[About Work Teaching Writing Contact],
+    assert_equal %w[About Work Teaching Writing HosungTube Contact],
                  nav['main'].map { |item| item['title'] },
-                 'main navigation no longer matches the approved Work/Teaching/Writing/About/Contact structure'
-    assert_equal %w[소개 작업 교육 연재 연락], nav['main'].map { |item| item['ko'] }
+                 'main navigation no longer matches the approved Work/Teaching/Writing/HosungTube/Contact structure'
+    assert_equal %w[소개 작업 교육 연재 호성튜브 연락], nav['main'].map { |item| item['ko'] }
 
     writing = nav['main'].find { |item| item['title'] == 'Writing' }
     assert_equal '/personal-ai-literacy', writing['url'], 'Writing should link to the 직접 쓰는 AI교양 page'

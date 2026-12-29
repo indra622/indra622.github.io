@@ -188,3 +188,24 @@ a:hover, a:focus-visible { text-decoration: underline 2px; text-underline-offset
 
 @import "home";
 @import "feature-pages";
+
+.tube-nav {
+  white-space: nowrap;
+  &::before {
+    content: "";
+    width: .68em;
+    height: .74em;
+    margin-right: .35em;
+    background: var(--blue);
+    clip-path: polygon(0 0,100% 50%,0 100%);
+  }
+}
+@media (min-width: 801px) and (max-width: 900px) {
+  .site-header ul { gap: 16px; }
+}
+@media (max-width: 420px) {
+  .site-header li a { min-width: 0; }
+}
+@media (max-width: 374px) {
+  html:lang(en) .site-header nav { font-size: .75rem; }
+}

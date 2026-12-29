@@ -73,3 +73,13 @@ bundle exec jekyll build
 ## 라이선스
 
 테마는 MIT 라이선스를 따릅니다. 블로그 콘텐츠의 저작권은 박호성에게 있습니다.
+
+## 호성튜브 연동
+
+공통 메뉴는 소개, 작업, 교육, 연재, 호성튜브, 연락 순서다. 영문 소개에서도 호성튜브는 한국어로 쓴다. 홈의 연재 아래에서 오늘의 문장과 영상으로 바로 이동할 수 있다.
+
+`assets/tube.js`가 같은 출처의 `/hosungtube/daily.json`에서 배포 ID를 읽고 `/hosungtube/assets/{releaseId}/daily.mjs`를 불러온다. 인용 목록, 한국 날짜 계산, 새 글 우선순위는 호성튜브가 제공한다. 이 저장소에서 따로 문장을 편집하지 않는다.
+
+호성튜브를 갱신할 때는 새 자산 폴더, `hosungtube/index.html`, `hosungtube/daily.json`을 함께 반영한다. 예전 HTML을 보는 방문자를 위해 이전 자산은 남긴다. 배포를 되돌릴 때도 두 진입 파일을 같은 버전으로 맞춘다. 홈페이지에서는 플레이어를 넣지 않고 영상 썸네일만 요청한다.
+
+`bundle exec ruby test/site_regression_test.rb`로 메뉴, 빌드 결과와 기본 링크를 검사한다.

@@ -119,3 +119,45 @@
   .forward:hover::after { transform: translate(2px, -2px); }
   .utterance button:enabled:hover { transform: rotate(0) translateY(-2px); }
 }
+
+.tube-pair {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: none; }
+  &:hover strong, &:focus-visible strong { color: var(--blue); }
+}
+.tube-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  height: 16rem;
+  strong {
+    font: 800 clamp(1.75rem, 2.65vw, 2.5rem)/1.32 var(--heading);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  em { color: var(--blue); font-style: normal; }
+  .tube-credit { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+  .forward { color: var(--blue); font-size: 1rem; }
+
+}
+.tube-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--wash);
+  color: var(--blue);
+  svg, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+}
+@media (max-width: 1055px) {
+  .tube-pair { gap: 24px; }
+}
+@media (max-width: 671px) {
+  .tube-pair { grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+  .tube-copy { height: 14rem; gap: 12px; }
+}
