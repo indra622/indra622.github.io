@@ -32,8 +32,8 @@
       word.setAttribute('aria-pressed', negative);
       word.textContent = negative ? '안' : '+';
       result.textContent = negative
-        ? '나 밥 안 먹을래. ‘안’을 누르면 빠진다.'
-        : '나 밥 먹을래. 빈칸을 누르면 ‘안’이 들어간다.';
+        ? '나 밥 안 먹을래. ‘안’을 누르면 빠져요.'
+        : '나 밥 먹을래. 빈칸을 누르면 ‘안’이 들어가요.';
     });
   }
 

@@ -16,18 +16,18 @@ items:
     meta: "영업 현장 지원"
     status: "draft"
     summary: >-
-      보험 설계사의 상담 준비를 돕는 AI 과제에 개발자로 참여하고 있다.
-      설계사는 AI가 맡은 고객 역할과 대화하면서, 실제 고객을 만나기 전에 할 말을 연습한다.
-    note: "회사 과제라 공개할 수 있는 만큼만 적는다."
+      설계사분들이 고객을 만나기 전에 AI를 상대로 미리 상담을 연습해 볼 수 있는 서비스입니다.
+      개발자로 참여하고 있습니다.
+    note: "회사 일이라 자세히는 못 적었습니다."
 
   - id: "sales-management-insight"
     title: "영업관리인사이트"
     meta: "영업 관리자 지원"
     status: "draft"
     summary: >-
-      영업 관리자가 설계사를 챙길 때 쓰는 AI 과제에 개발자로 참여하고 있다.
-      먼저 만날 사람을 고르고, 시상 현황을 살피고, 필요한 영업 자료를 찾는 일을 돕는다.
-    note: "회사 과제라 공개할 수 있는 만큼만 적는다."
+      영업 관리자가 오늘 어떤 설계사를 먼저 만나면 좋을지, 시상 현황은 어떤지 살펴보고
+      필요한 영업 자료도 찾을 수 있게 돕는 AI입니다. 여기에도 개발자로 참여하고 있습니다.
+    note: "이것도 회사 일이라 여기까지만 적었습니다."
 
   - id: "ceo-agent"
     title: "CEO 에이전트"
@@ -35,19 +35,16 @@ items:
     status: "published"
     show_on_home: false
     summary: >-
-      CEO를 직접 만나 업무를 어떤 순서로 처리하는지, 그때 무엇을 보고 판단하는지 들었다.
-      들은 내용을 에이전트가 따를 수 있는 요구사항과 판단 기준으로 옮기는 데 시간을 가장 많이 썼다.
-      어려운 쪽은 모델이나 파이프라인을 고르는 일이 아니라, 무엇을 맡길 수 있고 무엇을 사람이
-      정해야 하는지 가르는 일이었다.
-    home_summary: >-
-      CEO를 직접 만나 업무를 어떤 순서로 처리하는지, 그때 무엇을 보고 판단하는지 들었다.
-      들은 내용을 에이전트가 따를 수 있는 요구사항과 판단 기준으로 옮기는 데 시간을 가장 많이 썼다.
+      CEO를 직접 만나서 일을 어떤 순서로 하시는지, 뭘 보고 결정하시는지 들었습니다.
+      그 이야기를 에이전트가 알아들을 수 있게 옮기는 데 시간을 제일 많이 썼습니다.
+      모델이나 파이프라인을 고르는 것보다, 어디까지 AI에 맡기고 어디부터 사람이 정해야 할지
+      가르는 게 더 어려웠습니다.
     details:
-      - "CEO와 이야기하면서 업무를 처리하는 순서와 그때 확인하는 항목을 정리했다."
-      - "대화에서 나온 말을 그대로 옮기지 않고, 에이전트가 따를 수 있는 문장으로 다시 썼다."
-      - "결과물을 보여주고 받은 피드백을 판단 기준과 예외 처리에 반영했다. 이 과정을 여러 번 돌렸다."
-      - "에이전트가 대신할 범위와 사람이 결정할 범위를 나눠 두고 시작했다."
-    note: "공개할 수 있는 결과가 정리되면 여기에 덧붙인다."
+      - "이야기를 나누면서 일하는 순서와 그때그때 확인하시는 것들을 정리했습니다."
+      - "들은 말을 그대로 받아 적지 않고, 에이전트가 따라 할 수 있는 문장으로 바꿨습니다."
+      - "결과물을 보여드리고 피드백을 받아 기준과 예외를 고쳤습니다. 이 과정을 여러 번 거쳤습니다."
+      - "에이전트가 할 일과 사람이 결정할 일은 처음부터 나눠 두고 시작했습니다."
+    note: "공개할 수 있는 결과가 생기면 더 적겠습니다."
 
   - id: "voxdelta"
     title: "VoxDelta"
@@ -55,58 +52,58 @@ items:
     status: "published"
     show_on_home: false
     summary: >-
-      한국어 통화 음성의 감정 변화를 분석하는 로컬 우선 음성 AI 프로젝트.
+      한국어 통화에서 목소리에 담긴 감정이 어떻게 변하는지 분석하는 음성 AI 프로젝트입니다. 되도록 내 컴퓨터 안에서 돌아가게 만들었습니다.
 
 # Work 페이지 아래쪽 '연구와 개인 프로젝트'에 제목과 한 줄 설명만 짧게 적는 항목.
 # 홈 화면에는 노출하지 않는다. url 은 공개 저장소일 때만 적는다.
 projects:
   - id: "openclaw-contributor"
     title: "OpenClaw Contributor"
-    summary: "후속 답변의 자동 음성, 요약과 예약 실행 복구, iOS 초안의 공백과 제목 없는 표 보존, 채팅 옆 브라우저 탭 표시, 게이트웨이 테스트 등을 보완했다."
+    summary: "이어지는 답변도 음성으로 나오게 하고, 사라지던 요약과 멈춘 예약 실행을 되살렸습니다. iOS 초안의 공백과 제목 없는 표가 없어지는 문제, 채팅 옆 브라우저 탭 표시, 게이트웨이 테스트도 손봤습니다."
     url: "https://github.com/openclaw/openclaw/pull/181592"
 
   - id: "local-second-brain"
     title: "Local Second Brain"
-    summary: "원문과 출처, 수정 이력을 로컬에 보존하고 에이전트가 새 대화에서도 지식을 다시 쓰도록 만든 도구(알파)."
+    summary: "원문과 출처, 고친 기록을 내 컴퓨터에 남겨 두고, 새 대화를 시작해도 에이전트가 그 내용을 다시 꺼내 쓸 수 있게 만든 도구입니다. 아직 알파 버전입니다."
     url: "https://github.com/indra622/local-second-brain"
 
   - id: "docling-contribution"
     title: "Docling 문서 기여"
-    summary: "문서 변환 중 백엔드의 수명과 이미지 보존 방법을 소스와 대조해 설명했다. 수정한 문서가 병합됐다."
+    summary: "문서를 변환할 때 백엔드가 언제까지 살아 있는지, 이미지를 어떻게 남기는지 소스를 확인해 가며 설명을 보탰습니다. 고친 문서는 병합됐습니다."
     url: "https://github.com/docling-project/docling/pull/5212"
 
   - id: "timesfm3-test"
     title: "TimesFM 3 성능 비교"
-    summary: "METR-LA, M5와 FEV-Bench 일부 과제에서 예측 모델을 비교하고, 결과를 연구 보고서와 공개 코드로 정리한 실험."
+    summary: "METR-LA, M5와 FEV-Bench 일부 과제로 예측 모델을 비교해 봤습니다. 결과는 연구 보고서와 공개 코드로 정리했습니다."
     url: "https://github.com/indra622/timesfm3-test"
 
   - id: "tcp-eval"
     title: "TCP_eval"
-    summary: "적절성과 명확성 등 평가 기준으로 대화 품질을 자동 평가하는 시스템."
+    summary: "대화가 적절했는지, 명확했는지 같은 기준으로 품질을 자동으로 평가하는 시스템입니다."
 
   - id: "qwen-hybrid-interpretability"
     title: "Qwen Hybrid Interpretability"
-    summary: "Qwen3.5-0.8B의 층별 표현과 인과적 기여를 분석하고, 확인 실험 결과와 한계를 보고서로 정리한 연구."
+    summary: "Qwen3.5-0.8B의 각 층이 무엇을 표현하고 결과에 얼마나 영향을 주는지 분석했습니다. 확인 실험 결과와 한계는 보고서에 적었습니다."
 
   - id: "threads-to-naver-drafts"
     title: "Simplenote와 Threads 글을 네이버 블로그 초안으로 옮기는 도구"
-    summary: "Simplenote 노트와 Threads 게시물을 원문 그대로 네이버 블로그 임시저장으로 옮기는 macOS 도구."
+    summary: "Simplenote와 Threads에 쓴 글을 원문 그대로 네이버 블로그 임시저장으로 옮겨 주는 macOS 도구입니다."
     url: "https://github.com/indra622/simplenote-to-naver-drafts"
 
   - id: "system-one-jev-study"
     title: "System One, Jev 모델 스터디"
-    summary: "Jev, AgentJev, Laya의 동작 방식과 공개 벤치마크의 한계를 검토해 보고서와 스터디 자료로 정리한 활동."
+    summary: "Jev, AgentJev, Laya가 어떻게 동작하는지, 공개 벤치마크는 어디까지 믿을 수 있는지 살펴보고 보고서와 스터디 자료로 정리했습니다."
 
   - id: "model-benchmark-explorer"
     title: "업무별 AI 모델 벤치마크 탐색"
-    summary: "8개 업무별 공개 평가를 비교하는 인터랙티브 페이지. 단위가 다른 점수를 종합 순위로 합치지 않고 출처와 평가 범위를 함께 표시했다."
+    summary: "8개 업무별로 공개된 모델 평가를 비교해 볼 수 있는 페이지입니다. 단위가 다른 점수를 억지로 합쳐 순위를 매기지 않고, 출처와 평가 범위를 같이 적었습니다."
     url: "https://indra622.github.io/studies/model-benchmarks-2026-11-v01/"
 
   - id: "discord-voice-agent"
     title: "Discord 음성 에이전트 실험"
-    summary: "로컬 한국어 STT, LLM, TTS를 Discord에 연결하고 무음 처리와 합성 음성 다중 턴을 시험했다. OpenClaw 음성 연결도 보완했으며, 사람과의 실제 통화, 작업 수행부터 지식 저장까지의 전체 흐름은 추가 검증이 필요하다."
+    summary: "내 컴퓨터에서 도는 한국어 STT, LLM, TTS를 Discord에 연결했습니다. 말이 없을 때의 처리와, 합성 음성으로 여러 번 주고받는 대화를 시험했고 OpenClaw 음성 연결도 손봤습니다. 사람과 실제로 통화하는 것과, 일을 시키고 그 내용을 저장하는 데까지 이어지는 흐름은 아직 더 확인해야 합니다."
 
   - id: "agent-routing-experiments"
     title: "에이전트 작업 배정 비교 실험"
-    summary: "코드 수정과 웹 조작을 비교하고, 별도 예약 시스템 설계 과제의 SQL 반례와 검증 한계를 공개한 실험."
+    summary: "에이전트에게 코드 수정과 웹 조작을 맡겨 비교했습니다. 따로 진행한 예약 시스템 설계 과제에서 찾은 SQL 반례와 검증의 한계도 함께 공개했습니다."
     url: "https://indra622.github.io/labs/agent-routing-v04/"
