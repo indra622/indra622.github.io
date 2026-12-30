@@ -11,22 +11,22 @@ sections:
 
 <section class="ai-literacy-content">
   <div class="section-intro">
-    <p>AI 논문이나 테크리포트, 새로 나온 서비스 소식을 AI 없이 직접 읽고 제 말로 요약하는 연재입니다. 지금은 X에 올리고 있습니다.</p>
+    <p>AI 논문이나 테크리포트, 새로 나온 서비스 소식을 AI 도움 없이 직접 읽고 요약해서 X에 올리고 있습니다.</p>
 
-    <p id="why" class="reason">AI가 해주는 요약은 빠르고 대체로 정확한데, 읽고 나면 남는 게 없더라고요. 그래서 왜 나왔는지, 어떻게 돌아가는지, 뭐가 좋은지를 직접 따라가 보기로 했습니다.</p>
+    <p id="why" class="reason">AI 요약만 읽으면 기억에 남는 게 별로 없었습니다. 그래서 이게 왜 나왔고 어떻게 동작하는지, 기존 것보다 뭐가 좋은지 직접 찾아 읽어보기로 했습니다.</p>
 
-    <p>배경지식이 없어도 읽을 수 있게 쉬운 말로 쓰려고 합니다. 성능 수치보다는 왜 나왔고 어디에 쓸 수 있는지를 먼저 봅니다. 가끔은 그냥 재미있어 보여서 올리기도 합니다. 제 주관도 꽤 섞여 있습니다.</p>
+    <p>배경지식이 없어도 읽을 수 있게 최대한 쉽게 쓰려고 합니다. 성능이 얼마나 올랐는지보다는 왜 만들었고 어디에 써먹을 수 있는지에 관심이 더 많습니다. 가끔은 그냥 재미있어 보여서 올리는 것도 있어요. 제 주관도 꽤 많이 들어갑니다.</p>
   </div>
 
   <div class="section-selected-readings">
     <h2 id="selected">골라 둔 글</h2>
-    <p class="readings-note">연재는 <a href="https://x.com/Kresnik_00">X</a>에서 계속하고 있고, 이 목록은 그때그때 바꿉니다. 제 메모와 원문 링크를 같이 뒀습니다.</p>
+    <p class="readings-note"><a href="https://x.com/Kresnik_00">X</a>에 계속 연재하고 있고 여기 소개하는 글은 그때그때 바꿉니다. 제가 쓴 메모와 원문 링크도 같이 올려 뒀습니다.</p>
 
     <ol class="readings-list" role="list">
       <li class="reading-item">
         <p class="reading-text">
-          모델이 의도한 범위 안에서 행동하는지 OpenAI가 어떻게 확인하는지 다룬 글입니다.
-          정해진 시험 문제를 풀게 하고, 학습과 실제 사용을 지켜보고, 일부러 실패를 찾아보는데 이 셋이 서로 뭘 채워 주는지 정리했습니다.
+          OpenAI에서 모델이 의도한 대로 동작하는지 확인하는 방법에 대한 글입니다.
+          미리 만들어 놓은 문제를 풀게 하고, 학습할 때와 실제로 사용할 때 모델이 뭘 하는지 지켜보고, 어떤 경우에 실패하는지 일부러 찾아보기도 합니다. 이 방법들이 서로 어떤 부분을 보완하는지 정리했습니다.
         </p>
         <a href="https://openai.com/index/how-we-measure-alignment/"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -37,7 +37,7 @@ sections:
       <li class="reading-item">
         <p class="reading-text">
           플레이모어의 한국어 음성 합성 데모를 안드로이드와 맥에서 써 봤습니다.
-          브라우저 안에서 소리를 어떻게 만드는지, 예시에 없는 문장을 넣으면 어디가 어색한지 적었습니다.
+          브라우저에서 어떻게 음성 합성을 하는지 살펴보고, 데모에 있는 예문 말고 다른 문장도 넣어 봤습니다. 어색하게 들리는 부분도 적어 뒀습니다.
         </p>
         <a href="https://playmore.ai/showcase/tiny-tts"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -47,8 +47,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          가상 마이크 신호로 빔포밍을 보완하는 Virtual-Flow 논문입니다.
-          진짜 마이크를 늘리는 것과 학습으로 가상 채널을 만드는 게 어떻게 다른지 살펴봤습니다.
+          빔포밍에 쓸 마이크를 실제로 더 달지 않고 학습을 통해 가상의 마이크 신호를 만들어 쓰는 Virtual-Flow 논문입니다.
+          실제 마이크를 늘렸을 때와 가상 채널을 추가했을 때 어떤 차이가 있는지 비교해 봤습니다.
         </p>
         <a href="https://arxiv.org/abs/2611.11130"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -58,8 +58,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          Google AI Edge Gallery에서 기기 안에서만 음성 대화를 돌린 사례입니다.
-          작은 음성인식 모델, 언어모델, 음성 합성 모델을 어떻게 이었는지, 기기 안에서 돌리면 뭐가 좋은지 정리했습니다.
+          Google AI Edge Gallery에서 음성인식부터 답변 생성, 음성 합성까지 전부 기기 안에서 돌린 사례입니다.
+          소형 음성인식 모델과 언어모델, 음성 합성 모델을 어떻게 연결했는지, 로컬에서 돌리면 뭐가 좋은지 정리했습니다.
         </p>
         <a href="https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery/"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -69,8 +69,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          여러 종류의 소리를 하나의 공통 표현으로 학습하는 AudioFM 논문입니다.
-          말소리와 환경음에서 중요한 정보가 어떻게 다른지, 어떤 조건에서 평가했는지 같이 적었습니다.
+          여러 종류의 소리를 하나의 공통된 표현으로 학습하는 AudioFM 논문입니다.
+          말소리에서 중요한 정보와 주변 환경음에서 중요한 정보가 어떻게 다른지, 어떤 조건에서 성능을 평가했는지도 같이 봤습니다.
         </p>
         <a href="https://arxiv.org/abs/2610.34183"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -80,8 +80,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          목차를 보고 관련 있는 절을 찾아가는 STAIR 논문입니다.
-          문서에 구조가 있어야 하고 추가 학습도 필요하다는 전제를 짚었습니다. 검색이 나아졌다는 것과 RAG를 대체한다는 건 다른 이야기라 나눠서 봤습니다.
+          문서의 목차를 보고 필요한 내용이 있는 절을 찾아가는 STAIR 논문입니다.
+          다만 문서 자체에 구조가 있어야 하고 추가 학습도 필요합니다. 검색이 좋아졌다는 것과 RAG를 대체한다는 건 다른 얘기라 구분해서 봤습니다.
         </p>
         <a href="https://arxiv.org/abs/2609.03874"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -91,8 +91,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          신경망 해석을 두고 Goodfire가 내놓은 가설과 그 반론입니다.
-          그럴듯한 설명과 실험으로 확인한 설명을 어떻게 구분할지 살펴봤습니다.
+          신경망 해석에 대해 Goodfire가 제시한 가설과 그에 대한 반론입니다.
+          그럴듯하게 들리는 설명과 실제로 실험해서 확인한 설명을 어떻게 구분할 수 있을까 하는 얘기입니다.
         </p>
         <a href="https://already-clean.goodfire.com/"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -106,8 +106,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          코딩 에이전트가 안드로이드 화면을 조작할 수 있게 이어 주는 ARTEMIS입니다.
-          기기에서 앱을 테스트하고 로그를 모으는 구조, 실행 방식에 따른 차이를 정리했습니다.
+          코딩 에이전트가 안드로이드 화면을 직접 조작할 수 있게 해주는 ARTEMIS입니다.
+          기기에서 앱을 테스트하고 로그를 수집하는 방식과 실행 방법에 따른 차이를 정리했습니다.
         </p>
         <a href="https://github.com/google/artemis"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -117,8 +117,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          Git에 작업 기록과 실험 결과를 쌓아서, 다른 에이전트가 발견한 것과 실패한 것을 이어받게 하는 GitSwarm 논문입니다.
-          협업 방식과 함께, 실제 서비스에 쓰려면 시간과 자원이 얼마나 드는지도 짚었습니다.
+          에이전트가 작업한 내용과 실험 결과를 Git에 올려 두면 다음 에이전트가 앞에서 뭘 알아냈고 뭘 하다가 실패했는지 보고 이어서 작업할 수 있습니다.
+          이런 식으로 에이전트들이 협업하는 GitSwarm 논문입니다. 실제 서비스에 적용하려면 시간과 자원이 얼마나 드는지도 같이 봤습니다.
         </p>
         <a href="https://arxiv.org/abs/2610.04862"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -128,8 +128,8 @@ sections:
 
       <li class="reading-item">
         <p class="reading-text">
-          zerobrew는 Homebrew 패키지를 설치할 때 병렬 처리와 캐시 재사용을 적용한 도구입니다.
-          이미 있던 아이디어를 다른 문제에 응용한 사례로 다뤘습니다.
+          zerobrew는 Homebrew 패키지를 설치할 때 병렬 처리도 하고 캐시도 재사용하는 도구입니다.
+          기존에 있던 아이디어를 다른 문제에 응용한 사례로 보고 정리했습니다.
         </p>
         <a href="https://github.com/zerobrewhq/zerobrew"
            class="reading-link" target="_blank" rel="noopener noreferrer">
@@ -207,7 +207,7 @@ sections:
 
   <div class="section-other-series">
     <h2 id="other-series">다른 연재</h2>
-    <p><a href="{{ '/hosungtube/' | relative_url }}">호성튜브</a>에는 직접 쓰는 AI교양 글에 맞춰 고른 영상을 모아 뒀습니다.</p>
+    <p><a href="{{ '/hosungtube/' | relative_url }}">호성튜브</a>에는 직접 쓰는 AI교양 글에 맞춰 AI가 고른 영상들을 모아 뒀습니다.</p>
     <ul class="plain-list other-series-list">
       {% for item in site.data.writing.series %}
         {% unless item.url == '/personal-ai-literacy' %}
