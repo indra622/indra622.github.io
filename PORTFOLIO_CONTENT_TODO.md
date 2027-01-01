@@ -56,7 +56,7 @@ Nothing has been written yet, because there was no confirmed information to writ
 ### About page (`about.html`)
 
 - The three "일하는 방식" cards are a summary of the CEO 에이전트 approach. Confirm or rewrite.
-- Whether "삼성화재 AI개발파트" can stay spelled out (it already appears in `_data/career.yml`).
+- Whether "삼성화재 AX개발파트" can stay spelled out (it already appears in `_data/career.yml`).
 
 ### Writing
 

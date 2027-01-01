@@ -3,7 +3,7 @@ ko:
   title: "경력"
   items:
     - year: "2025.12 – 현재"
-      position: "삼성화재 AI개발파트 장기계약영업유닛"
+      position: "삼성화재 AX개발파트"
     - year: "2025년 11월까지"
       position: "KB국민은행 금융AI2센터 금융상담 에이전트 개발팀"
     - year: "2023 – 2024"
@@ -19,7 +19,7 @@ en:
   title: "Experience"
   items:
     - year: "Dec 2025 – present"
-      position: "AI Development Part, Long-Term Contract Sales Unit, Samsung Fire & Marine Insurance"
+      position: "AX Development Part, Samsung Fire & Marine Insurance"
     - year: "Through Nov 2025"
       position: "Financial Consultation Agent Development Team, Financial AI Center 2, KB Kookmin Bank"
     - year: "2023 – 2024"
