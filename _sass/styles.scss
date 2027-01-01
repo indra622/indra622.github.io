@@ -126,10 +126,10 @@ a:hover, a:focus-visible { text-decoration: underline 2px; text-underline-offset
   flex-wrap: wrap;
   justify-content: space-between;
   nav { gap: 4px 16px; flex-wrap: wrap; }
-  a { padding-block: 8px; text-decoration: none; color: inherit; }
-  a:hover { color: var(--blue); text-decoration: underline; }
+  a { padding-block: 8px; color: var(--blue); text-decoration: underline 1px; text-underline-offset: 4px; }
+  a:hover { text-decoration-thickness: 2px; }
   .colophon a { display: block; padding-block: 2px; }
-  .colophon a:first-child { color: var(--ink); font-weight: 600; }
+  .colophon a:first-child { color: var(--ink); font-weight: 600; text-decoration: none; }
 }
 
 .forward, .cv-link {
