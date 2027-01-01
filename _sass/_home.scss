@@ -3,23 +3,13 @@
   padding-block: 64px;
 
   h1 {
-    font-size: clamp(3.75rem, 7vw, 6.25rem);
-    line-height: 1.12;
+    font-size: clamp(3rem, 5.6vw, 5rem);
+    line-height: 1.16;
     letter-spacing: -.05em;
     word-spacing: .04em;
     margin-bottom: 40px;
   }
-  .ink { position: relative; color: var(--blue); white-space: nowrap; }
-  .ink svg {
-    position: absolute;
-    top: 97%;
-    left: 0;
-    width: 95%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 4;
-    stroke-linecap: round;
-  }
+  .ink { color: var(--blue); }
   p { max-width: 26em; font-size: 1.1875rem; line-height: 1.75; }
 }
 .byline {
@@ -100,7 +90,7 @@
 }
 @media (max-width: 671px) {
   .opening, .chapter, .speech { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
-  .opening h1 { font-size: clamp(3rem, 16vw, 5.25rem); margin-bottom: 32px; }
+  .opening h1 { font-size: clamp(3rem, 13vw, 4rem); margin-bottom: 32px; }
   .opening p { padding: 0; }
   .byline { margin-top: 16px; }
   .byline a { font-size: 1rem; }
@@ -113,8 +103,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ink path { stroke-dasharray: 1; animation: underline .75s ease-out; }
-  @keyframes underline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   .forward::after, .utterance button { transition: transform .16s ease; }
   .forward:hover::after { transform: translate(2px, -2px); }
   .utterance button:enabled:hover { transform: rotate(0) translateY(-2px); }
